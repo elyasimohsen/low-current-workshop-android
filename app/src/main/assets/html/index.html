@@ -445,7 +445,13 @@ function initBurglarPanel(){
   const b=document.createElement('div');b.className='pterm';
   b.innerHTML='ZONE '+z+'<br><span class="term" data-node="P:B:Z'+z+'">Z'+z+'</span><span class="term" data-node="P:B:COM'+z+'">COM'+z+'</span>';terms.appendChild(b);
  }
- document.querySelectorAll('#burglarPanel .term').forEach(t=>t.onclick=()=>choose(t.dataset.node,t));
+ document.querySelectorAll('#burglarPanel .term').forEach(t=>{
+  t.addEventListener('pointerdown',ev=>{
+    ev.preventDefault();
+    ev.stopPropagation();
+    choose(t.dataset.node,t);
+  });
+});
 }
 function setSystemMode(mode){
  if(mode!==activeSystem){systemData[activeSystem]={items,wires};powerData[activeSystem]={acFault,batteryFault};const next=systemData[mode]||{items:[],wires:[]};const nextPower=powerData[mode]||{acFault:false,batteryFault:false};acFault=!!nextPower.acFault;batteryFault=!!nextPower.batteryFault;items=next.items;wires=next.wires;selected=null;pending=null;board.querySelectorAll('.device').forEach(e=>e.remove());items.forEach(render);$('pending').textContent='ندارد';$('props').textContent='یک تجهیز را انتخاب کنید.';}
