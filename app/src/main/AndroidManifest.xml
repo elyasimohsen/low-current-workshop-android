@@ -6,6 +6,8 @@
     <application
         android:allowBackup="true"
         android:label="کارگاه مجازی تأسیسات جریان ضعیف"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:roundIcon="@drawable/ic_launcher_foreground"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="true">
 
