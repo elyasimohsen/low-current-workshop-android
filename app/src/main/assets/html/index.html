@@ -428,7 +428,60 @@ window.newProject=()=>{items=[];wires=[];systemData[activeSystem]={items,wires};
 function studentMeta(){return {studentName:$('studentName').value.trim(),studentClass:$('studentClass').value.trim(),projectName:$('projectName').value.trim(),projectDate:$('projectDate').value||new Date().toISOString().slice(0,10)}}
 window.toggleStudentPanel=function(){if(document.body.getAttribute('data-mobile-view')==='student'){window.setMobileView('design');return;}$('studentBox').classList.toggle('open')};
 function buildStudentProject(){const meta=studentMeta();return {format:'fire-alarm-student-project',version:'4.0-fire-burglar',activeSystem,burglarArmed,burglarAlarm,systemData:{fire:{items:JSON.parse(JSON.stringify(systemData.fire.items)),wires:JSON.parse(JSON.stringify(systemData.fire.wires))},burglar:{items:JSON.parse(JSON.stringify(systemData.burglar.items)),wires:JSON.parse(JSON.stringify(systemData.burglar.wires))}},...meta,items:JSON.parse(JSON.stringify(items)),wires:JSON.parse(JSON.stringify(wires)),seq,selected,armed,alarm,acFault,batteryFault,powerData:JSON.parse(JSON.stringify(powerData)),panel:{left:$('panelDevice').style.left,top:$('panelDevice').style.top},view:{scale:viewScale,x:viewX,y:viewY},savedAt:new Date().toISOString()}}
-window.saveStudentProject=function(){const meta=studentMeta();if(!meta.projectName){alert('لطفاً نام پروژه را وارد کنید.');$('studentBox').classList.add('open');$('projectName').focus();return}try{const project=buildStudentProject();const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');const safe=(meta.projectName||'project').replace(/[\\\\/:*?"<>|]/g,'_');a.href=url;a.download='FireAlarm_'+safe+'.faproj';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);$('saveMessage').textContent='فایل پروژه «'+meta.projectName+'» برای ذخیره در دستگاه آماده شد.';log('فایل پروژه «'+meta.projectName+'» ساخته شد.','ok')}catch(e){console.error(e);alert('ساخت فایل پروژه انجام نشد.')}};
+
+window.saveStudentProject=function(){
+    const meta=studentMeta();
+
+    if(!meta.projectName){
+        alert('لطفاً نام پروژه را وارد کنید.');
+        $('studentBox').classList.add('open');
+        $('projectName').focus();
+        return;
+    }
+
+    try{
+        const project=buildStudentProject();
+        const content=JSON.stringify(project,null,2);
+        const safe=meta.projectName.replace(/[\\/:*?"<>|]/g,'_');
+        const fileName='FireAlarm_'+safe+'.faproj';
+
+        if(window.AndroidBridge &&
+           typeof window.AndroidBridge.saveProject==='function'){
+
+            window.AndroidBridge.saveProject(content,fileName);
+
+            $('saveMessage').textContent=
+                'در انتظار انتخاب محل ذخیره پروژه...';
+
+        }else{
+            const blob=new Blob([content],{
+                type:'application/json;charset=utf-8'
+            });
+
+            const url=URL.createObjectURL(blob);
+            const a=document.createElement('a');
+
+            a.href=url;
+            a.download=fileName;
+
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+
+            setTimeout(()=>URL.revokeObjectURL(url),1500);
+
+            $('saveMessage').textContent=
+                'فایل پروژه برای ذخیره آماده شد.';
+        }
+
+        log('درخواست ذخیره پروژه «'+meta.projectName+'» ثبت شد.','ok');
+
+    }catch(e){
+        console.error(e);
+        alert('ساخت فایل پروژه انجام نشد.');
+    }
+};
+
 function applyStudentProject(p){if(!p||p.format!=='fire-alarm-student-project'||!Array.isArray(p.items)||!Array.isArray(p.wires))throw new Error('invalid project');items=JSON.parse(JSON.stringify(p.items));wires=JSON.parse(JSON.stringify(p.wires));if(p.systemData){systemData.fire={items:JSON.parse(JSON.stringify(p.systemData.fire?.items||[])),wires:JSON.parse(JSON.stringify(p.systemData.fire?.wires||[]))};systemData.burglar={items:JSON.parse(JSON.stringify(p.systemData.burglar?.items||[])),wires:JSON.parse(JSON.stringify(p.systemData.burglar?.wires||[]))};}systemData[p.activeSystem||'fire']={items,wires};seq=p.seq||items.reduce((m,o)=>Math.max(m,o.id||0),0);selected=p.selected??null;armed=!!p.armed;alarm=!!p.alarm;acFault=!!p.acFault;batteryFault=!!p.batteryFault;if(p.powerData){powerData.fire={...powerData.fire,...p.powerData.fire};powerData.burglar={...powerData.burglar,...p.powerData.burglar};}activeSystem=p.activeSystem||'fire';powerData[activeSystem]={acFault,batteryFault};burglarArmed=!!p.burglarArmed;burglarAlarm=!!p.burglarAlarm;pending=null;board.querySelectorAll('.device').forEach(e=>e.remove());const panel=$('panelDevice');panel.style.display='block';panel.style.visibility='visible';panel.style.opacity='1';panel.style.left=p.panel?.left||'12px';panel.style.top=p.panel?.top||'12px';panel.style.right='auto';$('zoneLeds').innerHTML='';$('zoneTerms').innerHTML='';$('sirenTerms').innerHTML='';$('zonesStatus').innerHTML='';$('batteryTerms').innerHTML='<div class="out">BATTERY<br><span class="term" data-node="P:BAT+">BAT+</span><span class="term" data-node="P:BAT-">BAT−</span></div>';initPanel();initBurglarPanel();items.forEach(render);viewScale=p.view?.scale||1;viewX=p.view?.x||0;viewY=p.view?.y||0;applyView();$('studentName').value=p.studentName||'';$('studentClass').value=p.studentClass||'';$('projectName').value=p.projectName||'';$('projectDate').value=p.projectDate||'';$('state').textContent=alarm?'حریق':(armed?'در حال کار':'خاموش');$('circuit').textContent='بازیابی‌شده';$('pending').textContent='ندارد';$('mainFireLed').className='led'+(alarm?' fire':'');$('acLed').className='led'+(acFault?' fault':' normal');draw();updateFaults();setSystemMode(activeSystem);if(selected!=null)select(selected);$('saveMessage').textContent='پروژه «'+(p.projectName||'بدون عنوان')+'» با موفقیت از فایل بازیابی شد.';log('پروژه «'+(p.projectName||'بدون عنوان')+'» بازیابی شد.','ok');setMobileView('design')}
 window.openStudentProjectFile=function(event){const file=event.target.files&&event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(){try{const p=JSON.parse(reader.result);applyStudentProject(p)}catch(e){console.error(e);alert('فایل انتخاب‌شده معتبر نیست یا متعلق به شبیه‌ساز اعلام حریق نیست.')}event.target.value=''};reader.onerror=()=>alert('خواندن فایل با خطا روبه‌رو شد.');reader.readAsText(file,'utf-8')};
 function enablePanelDrag(){const panel=$('panelDevice'),handle=panel.querySelector('.panelhead');handle.addEventListener('click',()=>{panel.classList.add('panel-selected');$('props').textContent='پنل مرکزی ۴ زون | قابل جانمایی و جابه‌جایی با ماوس'});handle.addEventListener('pointerdown',ev=>{if(pinching)return;ev.preventDefault();panel.classList.add('panel-selected');$('props').textContent='پنل مرکزی ۴ زون | در حال جابه‌جایی';const pr=panel.getBoundingClientRect(),dx=(ev.clientX-pr.left)/viewScale,dy=(ev.clientY-pr.top)/viewScale;function move(v){if(pinching)return;const q=boardPoint(v.clientX,v.clientY);const maxX=Math.max(0,world.offsetWidth-panel.offsetWidth),maxY=Math.max(0,world.offsetHeight-panel.offsetHeight);const x=Math.max(0,Math.min(maxX,q.x-dx)),y=Math.max(0,Math.min(maxY,q.y-dy));panel.style.left=x+'px';panel.style.top=y+'px';panel.style.right='auto';draw()}function up(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up)}document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)})}
