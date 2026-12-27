@@ -245,6 +245,11 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
  </div>
 </section>
 <style>
+#icStudentPanel #studentBox{display:block!important;position:static!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:auto!important;width:100%!important;max-width:none!important;margin:0!important;padding:10px!important;box-shadow:none!important;border-radius:7px!important}
+#icStudentPanel #studentBox .studentGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#icStudentPanel #studentBox .projectActions{gap:6px}
+#icStudentPanel #studentBox .projectActions button{flex:1 1 140px}
+@media(max-width:700px){#icStudentPanel #studentBox .studentGrid{grid-template-columns:1fr}}
 #intercomModule .icTop>div>b{font-size:15px;color:#143d67}
 #intercomModule .icTop button{white-space:nowrap;margin:0}
 #intercomModule .icLayout>.panel{min-width:0}
@@ -302,7 +307,7 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
   <button type="button" data-view="design" class="active" onclick="setMobileView('design')">محیط طراحی</button>
   <button type="button" data-view="status" onclick="setMobileView('status')">وضعیت</button>
   <button type="button" data-view="reports" onclick="setMobileView('reports')">گزارش</button>
-  <button type="button" data-view="student" onclick="setMobileView('student')">مشخصات</button>
+  <button type="button" data-view="student" onclick="showIntercomStudentInfo()">مشخصات</button>
 </nav>
 
 <script>
@@ -436,7 +441,46 @@ window.deleteSelected=()=>{if(selected==null)return;const deletedId=selected;con
 window.newDesignCurrent=()=>{if(document.getElementById('intercomModule').style.display!=='none'){icNewDesign();}else{newProject();}};
 window.newProject=()=>{items=[];wires=[];systemData[activeSystem]={items,wires};seq=0;selected=null;pending=null;viewScale=1;viewX=0;viewY=0;applyView();armed=false;alarm=false;acFault=false;batteryFault=false;powerData[activeSystem]={acFault:false,batteryFault:false};soundOff();board.querySelectorAll('.device').forEach(e=>e.remove());let p=$('panelDevice');p.style.left='12px';p.style.top='12px';p.style.right='auto';setSystemMode(activeSystem);$('pending').textContent='ندارد';$('sound').textContent='خاموش';$('circuit').textContent='بررسی‌نشده';$('state').textContent='خاموش';for(let z=1;z<=4;z++){$('pn'+z).className='led normal';$('pf'+z).className='led';$('pe'+z).className='led fault'}$('mainFireLed').className='led';$('mainFaultLed').className='led';$('acLed').className='led normal';$('batLed').className='led fault';$('zonesStatus').innerHTML='';for(let z=1;z<=4;z++){let d=document.createElement('div');d.textContent='زون '+z+'　⚠ خطا: هیچ تجهیزی به زون '+z+' متصل نیست';$('zonesStatus').appendChild(d)}draw();updateFaults();log('مدار جدید ایجاد شد؛ تجهیزات، سیم‌ها، هشدارها و خطاهای آزمایشی پاک شدند.','ok')};
 function studentMeta(){return {studentName:$('studentName').value.trim(),studentClass:$('studentClass').value.trim(),projectName:$('projectName').value.trim(),projectDate:$('projectDate').value||new Date().toISOString().slice(0,10)}}
-window.toggleStudentPanel=function(){if(document.body.getAttribute('data-mobile-view')==='student'){window.setMobileView('design');return;}$('studentBox').classList.toggle('open')};
+window.mountStudentBoxInIntercom=function(){
+  const box=document.getElementById('studentBox');
+  const panel=document.getElementById('icStudentPanel');
+  const target=panel&&panel.querySelector('.pad');
+  if(box&&target&&box.parentElement!==target){target.appendChild(box);}
+  if(box)box.classList.add('open');
+};
+window.restoreStudentBoxToMain=function(){
+  const box=document.getElementById('studentBox');
+  const design=document.getElementById('designSection');
+  const board=document.getElementById('board');
+  if(box&&design&&box.parentElement!==design){
+    if(board)design.insertBefore(box,board.parentElement===design?board:null);
+    else design.appendChild(box);
+  }
+  if(box)box.classList.remove('open');
+};
+window.toggleStudentPanel=function(){
+  if(document.body.classList.contains('intercom-active')){
+    window.setMobileView('design');
+    return;
+  }
+  if(document.body.getAttribute('data-mobile-view')==='student'){
+    window.setMobileView('design');
+    return;
+  }
+  $('studentBox').classList.toggle('open');
+};
+window.showIntercomStudentInfo=function(){
+  if(document.body.classList.contains('intercom-active')){
+    window.mountStudentBoxInIntercom();
+    const ids=['icEquipmentPanel','icDesignPanel','icStatusPanel','icStudentPanel'];
+    ids.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'});
+    const panel=document.getElementById('icStudentPanel');
+    if(panel){panel.style.display='block';panel.scrollIntoView({behavior:'smooth',block:'start'});}
+    document.querySelectorAll('#mobileNav button').forEach(b=>b.classList.toggle('active',b.dataset.view==='student'));
+  }else{
+    window.setMobileView('student');
+  }
+};
 function buildStudentProject(){const meta=studentMeta();return {format:'fire-alarm-student-project',version:'4.0-fire-burglar',activeSystem,burglarArmed,burglarAlarm,systemData:{fire:{items:JSON.parse(JSON.stringify(systemData.fire.items)),wires:JSON.parse(JSON.stringify(systemData.fire.wires))},burglar:{items:JSON.parse(JSON.stringify(systemData.burglar.items)),wires:JSON.parse(JSON.stringify(systemData.burglar.wires))}},...meta,items:JSON.parse(JSON.stringify(items)),wires:JSON.parse(JSON.stringify(wires)),seq,selected,armed,alarm,acFault,batteryFault,powerData:JSON.parse(JSON.stringify(powerData)),panel:{left:$('panelDevice').style.left,top:$('panelDevice').style.top},view:{scale:viewScale,x:viewX,y:viewY},savedAt:new Date().toISOString()}}
 window.saveStudentProject=function(){
     const meta=studentMeta();
@@ -479,6 +523,7 @@ window.saveStudentProject=function(){
     }
 };
 function applyStudentProject(p){if(!p||p.format!=='fire-alarm-student-project'||!Array.isArray(p.items)||!Array.isArray(p.wires))throw new Error('invalid project');items=JSON.parse(JSON.stringify(p.items));wires=JSON.parse(JSON.stringify(p.wires));if(p.systemData){systemData.fire={items:JSON.parse(JSON.stringify(p.systemData.fire?.items||[])),wires:JSON.parse(JSON.stringify(p.systemData.fire?.wires||[]))};systemData.burglar={items:JSON.parse(JSON.stringify(p.systemData.burglar?.items||[])),wires:JSON.parse(JSON.stringify(p.systemData.burglar?.wires||[]))};}systemData[p.activeSystem||'fire']={items,wires};seq=p.seq||items.reduce((m,o)=>Math.max(m,o.id||0),0);selected=p.selected??null;armed=!!p.armed;alarm=!!p.alarm;acFault=!!p.acFault;batteryFault=!!p.batteryFault;if(p.powerData){powerData.fire={...powerData.fire,...p.powerData.fire};powerData.burglar={...powerData.burglar,...p.powerData.burglar};}activeSystem=p.activeSystem||'fire';powerData[activeSystem]={acFault,batteryFault};burglarArmed=!!p.burglarArmed;burglarAlarm=!!p.burglarAlarm;pending=null;board.querySelectorAll('.device').forEach(e=>e.remove());const panel=$('panelDevice');panel.style.display='block';panel.style.visibility='visible';panel.style.opacity='1';panel.style.left=p.panel?.left||'12px';panel.style.top=p.panel?.top||'12px';panel.style.right='auto';$('zoneLeds').innerHTML='';$('zoneTerms').innerHTML='';$('sirenTerms').innerHTML='';$('zonesStatus').innerHTML='';$('batteryTerms').innerHTML='<div class="out">BATTERY<br><span class="term" data-node="P:BAT+">BAT+</span><span class="term" data-node="P:BAT-">BAT−</span></div>';initPanel();initBurglarPanel();items.forEach(render);viewScale=p.view?.scale||1;viewX=p.view?.x||0;viewY=p.view?.y||0;applyView();$('studentName').value=p.studentName||'';$('studentClass').value=p.studentClass||'';$('projectName').value=p.projectName||'';$('projectDate').value=p.projectDate||'';$('state').textContent=alarm?'حریق':(armed?'در حال کار':'خاموش');$('circuit').textContent='بازیابی‌شده';$('pending').textContent='ندارد';$('mainFireLed').className='led'+(alarm?' fire':'');$('acLed').className='led'+(acFault?' fault':' normal');draw();updateFaults();setSystemMode(activeSystem);if(selected!=null)select(selected);$('saveMessage').textContent='پروژه «'+(p.projectName||'بدون عنوان')+'» با موفقیت از فایل بازیابی شد.';log('پروژه «'+(p.projectName||'بدون عنوان')+'» بازیابی شد.','ok');setMobileView('design')}
+window.loadStudentProject=function(){const box=document.getElementById('studentBox'),input=document.getElementById('projectFileInput');if(!input){alert('ورودی انتخاب فایل پروژه پیدا نشد.');return;}if(box)box.classList.add('open');setTimeout(()=>{try{input.click();}catch(e){console.error(e);alert('بازکردن انتخاب‌گر فایل ممکن نیست.');}},80);};
 window.openStudentProjectFile=function(event){const file=event.target.files&&event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=function(){try{const p=JSON.parse(reader.result);applyStudentProject(p)}catch(e){console.error(e);alert('فایل انتخاب‌شده معتبر نیست یا متعلق به شبیه‌ساز اعلام حریق نیست.')}event.target.value=''};reader.onerror=()=>alert('خواندن فایل با خطا روبه‌رو شد.');reader.readAsText(file,'utf-8')};
 function enablePanelDrag(){const panel=$('panelDevice'),handle=panel.querySelector('.panelhead');handle.addEventListener('click',()=>{panel.classList.add('panel-selected');$('props').textContent='پنل مرکزی ۴ زون | قابل جانمایی و جابه‌جایی با ماوس'});handle.addEventListener('pointerdown',ev=>{if(pinching)return;ev.preventDefault();panel.classList.add('panel-selected');$('props').textContent='پنل مرکزی ۴ زون | در حال جابه‌جایی';const pr=panel.getBoundingClientRect(),dx=(ev.clientX-pr.left)/viewScale,dy=(ev.clientY-pr.top)/viewScale;function move(v){if(pinching)return;const q=boardPoint(v.clientX,v.clientY);const maxX=Math.max(0,world.offsetWidth-panel.offsetWidth),maxY=Math.max(0,world.offsetHeight-panel.offsetHeight);const x=Math.max(0,Math.min(maxX,q.x-dx)),y=Math.max(0,Math.min(maxY,q.y-dy));panel.style.left=x+'px';panel.style.top=y+'px';panel.style.right='auto';draw()}function up(){document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up)}document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)})}
 enablePanelDrag();initPanel();initBurglarPanel();
@@ -754,8 +799,8 @@ const icDefs={
  lock:{name:'قفل بازکن',terms:['L1','L2']},
  switcher:{name:'سوئیچر ۱ به ۴',terms:['ورودی ۱','ورودی ۲','ورودی ۳','ورودی ۴','ورودی B1','ورودی B2','ورودی B3','ورودی B4',...Array.from({length:4},(_,u)=>[...Array.from({length:4},(_,t)=>`خروجی واحد ${u+1} - ${t+1}`),`خروجی واحد ${u+1} - B`]).flat()]}
 };
-function openIntercom(){document.body.classList.add('intercom-active');document.querySelector('main').style.display='none';document.getElementById('intercomModule').style.display='block';const nav=document.getElementById('mobileNav');if(nav)nav.style.display='';if(window.setMobileView&&window.matchMedia('(max-width:700px)').matches)window.setMobileView('design');const tb=document.getElementById('mainToolbar');if(tb){tb.classList.add('intercom-mode');tb.querySelectorAll('.intercom-toolbar-only').forEach(b=>b.style.display='');tb.querySelectorAll('.system-control,.cctv-tool').forEach(b=>b.style.display='none');const clr=tb.querySelector('button[onclick="clearWires()"]');if(clr)clr.style.display='none';}document.getElementById('state').textContent='سیستم آیفون صوتی و تصویری';window.scrollTo(0,0);}
-function closeIntercom(){document.body.classList.remove('intercom-active');document.getElementById('intercomModule').style.display='none';const tb=document.getElementById('mainToolbar');if(tb){tb.classList.remove('intercom-mode');tb.querySelectorAll('.intercom-toolbar-only').forEach(b=>b.style.display='none');tb.querySelectorAll('.system-control').forEach(b=>b.style.display='');}document.querySelector('header').style.display='';document.querySelector('.toolbar').style.display='';const nav=document.getElementById('mobileNav');if(nav)nav.style.display='';document.querySelector('main').style.display='grid';window.scrollTo(0,0);}
+function openIntercom(){document.body.classList.add('intercom-active');window.mountStudentBoxInIntercom();document.querySelector('main').style.display='none';document.getElementById('intercomModule').style.display='block';const nav=document.getElementById('mobileNav');if(nav)nav.style.display='';if(window.setMobileView&&window.matchMedia('(max-width:700px)').matches)window.setMobileView('design');const tb=document.getElementById('mainToolbar');if(tb){tb.classList.add('intercom-mode');tb.querySelectorAll('.intercom-toolbar-only').forEach(b=>b.style.display='');tb.querySelectorAll('.system-control,.cctv-tool').forEach(b=>b.style.display='none');const clr=tb.querySelector('button[onclick="clearWires()"]');if(clr)clr.style.display='none';}document.getElementById('state').textContent='سیستم آیفون صوتی و تصویری';window.scrollTo(0,0);}
+function closeIntercom(){window.restoreStudentBoxToMain();document.body.classList.remove('intercom-active');document.getElementById('intercomModule').style.display='none';const tb=document.getElementById('mainToolbar');if(tb){tb.classList.remove('intercom-mode');tb.querySelectorAll('.intercom-toolbar-only').forEach(b=>b.style.display='none');tb.querySelectorAll('.system-control').forEach(b=>b.style.display='');}document.querySelector('header').style.display='';document.querySelector('.toolbar').style.display='';const nav=document.getElementById('mobileNav');if(nav)nav.style.display='';document.querySelector('main').style.display='grid';window.scrollTo(0,0);}
 let icPendingKind=null;
 function icChoosePart(kind){icPendingKind=kind;document.querySelectorAll('.icPart').forEach(b=>b.classList.toggle('active-part',b.dataset.kind===kind));const name=icDefs[kind]?.name||'تجهیز';document.getElementById('icSelected').textContent=name+' انتخاب شد؛ محل قرارگیری را در صفحه طراحی کلیک کنید یا کارت را بکشید و رها کنید.';}
 document.querySelectorAll('.icPart').forEach(b=>{b.addEventListener('click',e=>{if(e.target.closest('.previewBtn'))return;icChoosePart(b.dataset.kind)});b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('.previewBtn')){e.preventDefault();icChoosePart(b.dataset.kind)}});b.addEventListener('dragstart',e=>{if(e.target.closest('.previewBtn')){e.preventDefault();return;}icChoosePart(b.dataset.kind);e.dataTransfer.setData('ic-kind',b.dataset.kind);e.dataTransfer.effectAllowed='copy';});});
