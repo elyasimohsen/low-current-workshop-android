@@ -110,6 +110,8 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
   #mobileNav{display:grid;}
   body.intercom-active{padding-bottom:0!important;}
   body.intercom-active #mobileNav{display:grid!important;}
+  /* در اپلیکیشن آیفون، فقط دکمه شناور مخصوص دسکتاپ مخفی شود؛ تب پایین فعال می‌ماند. */
+  body.intercom-active #intercomModule #icStudentHost > #studentTab{display:none!important;}
   body.intercom-active #intercomModule{padding:6px!important;min-width:0;width:100%;overflow-x:hidden;}
   body.intercom-active #intercomModule .icLayout{display:flex!important;flex-direction:column;gap:8px;width:100%;min-width:0;}
   body.intercom-active #intercomModule .icLayout>.panel{display:none;}
@@ -474,7 +476,7 @@ window.deleteSelected=()=>{if(selected==null)return;const deletedId=selected;con
 window.newDesignCurrent=()=>{if(document.getElementById('intercomModule').style.display!=='none'){icNewDesign();}else{newProject();}};
 window.newProject=()=>{items=[];wires=[];systemData[activeSystem]={items,wires};seq=0;selected=null;pending=null;viewScale=1;viewX=0;viewY=0;applyView();armed=false;alarm=false;acFault=false;batteryFault=false;powerData[activeSystem]={acFault:false,batteryFault:false};soundOff();board.querySelectorAll('.device').forEach(e=>e.remove());let p=$('panelDevice');p.style.left='12px';p.style.top='12px';p.style.right='auto';setSystemMode(activeSystem);$('pending').textContent='ندارد';$('sound').textContent='خاموش';$('circuit').textContent='بررسی‌نشده';$('state').textContent='خاموش';for(let z=1;z<=4;z++){$('pn'+z).className='led normal';$('pf'+z).className='led';$('pe'+z).className='led fault'}$('mainFireLed').className='led';$('mainFaultLed').className='led';$('acLed').className='led normal';$('batLed').className='led fault';$('zonesStatus').innerHTML='';for(let z=1;z<=4;z++){let d=document.createElement('div');d.textContent='زون '+z+'　⚠ خطا: هیچ تجهیزی به زون '+z+' متصل نیست';$('zonesStatus').appendChild(d)}draw();updateFaults();log('مدار جدید ایجاد شد؛ تجهیزات، سیم‌ها، هشدارها و خطاهای آزمایشی پاک شدند.','ok')};
 function studentMeta(){return {studentName:$('studentName').value.trim(),studentClass:$('studentClass').value.trim(),projectName:$('projectName').value.trim(),projectDate:$('projectDate').value||new Date().toISOString().slice(0,10)}}
-window.toggleStudentPanel=function(){if(document.body.getAttribute('data-mobile-view')==='student'){window.setMobileView('design');return;}$('studentBox').classList.toggle('open')};
+window.toggleStudentPanel=function(){var mobile=window.matchMedia('(max-width:700px)').matches;var studentNav=document.querySelector('#mobileNav [data-view="student"]');if(mobile&&studentNav&&studentNav.classList.contains('active')){window.setMobileView('design');return;}if(document.body.getAttribute('data-mobile-view')==='student'){window.setMobileView('design');return;}$('studentBox').classList.toggle('open')};
 function buildStudentProject(){const meta=studentMeta();return {format:'fire-alarm-student-project',version:'4.0-fire-burglar',activeSystem,burglarArmed,burglarAlarm,systemData:{fire:{items:JSON.parse(JSON.stringify(systemData.fire.items)),wires:JSON.parse(JSON.stringify(systemData.fire.wires))},burglar:{items:JSON.parse(JSON.stringify(systemData.burglar.items)),wires:JSON.parse(JSON.stringify(systemData.burglar.wires))}},...meta,items:JSON.parse(JSON.stringify(items)),wires:JSON.parse(JSON.stringify(wires)),seq,selected,armed,alarm,acFault,batteryFault,powerData:JSON.parse(JSON.stringify(powerData)),panel:{left:$('panelDevice').style.left,top:$('panelDevice').style.top},view:{scale:viewScale,x:viewX,y:viewY},savedAt:new Date().toISOString()}}
 window.saveStudentProject=function(){
     const meta=studentMeta();
@@ -959,4 +961,3 @@ function icHangup(){ic.call=null;ic.answered=false;ic.lockActive=false;const top
 #equipmentGallery .galleryPhoto{min-height:320px}
 </style>
 </body></html>
-
