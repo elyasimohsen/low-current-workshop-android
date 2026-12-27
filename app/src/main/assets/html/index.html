@@ -321,12 +321,15 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
 
 window.setMobileView=function(view){
   if(document.body.classList.contains('intercom-active')){
-    var ep=document.getElementById('icEquipmentPanel'),dp=document.getElementById('icDesignPanel'),sp=document.getElementById('icStatusPanel'),xp=document.getElementById('icStudentPanel');
+    var ep=document.getElementById('icEquipmentPanel'),dp=document.getElementById('icDesignPanel'),sp=document.getElementById('icStatusPanel'),xp=document.getElementById('icStudentPanel'),sb=document.getElementById('studentBox');
     [ep,dp,sp,xp].forEach(function(el){if(el)el.style.display='none'});
     if(view==='equipment'&&ep)ep.style.display='block';
     else if(view==='design'&&dp)dp.style.display='block';
     else if((view==='status'||view==='reports')&&sp)sp.style.display='block';
-    else if(view==='student'&&xp)xp.style.display='block';
+    /* در آیفون، تب مشخصات مانند سایر سیستم‌ها فقط فرم شناور را باز می‌کند؛
+       پنل کناری مشخصات نباید در اپلیکیشن نمایش داده شود. */
+    if(sb){if(view==='student')sb.classList.add('open');else sb.classList.remove('open');}
+    if(xp)xp.style.display='none';
     document.querySelectorAll('#mobileNav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')===view)});
     if(view==='design')setTimeout(function(){var b=document.getElementById('icBoard');if(b)b.scrollTop=0},40);
     return;
