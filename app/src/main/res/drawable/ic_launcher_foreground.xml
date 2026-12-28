@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- دوربین مداربسته -->
+    <path
+        android:fillColor="#20C8E8"
+        android:pathData="M12,22 L43,22 L43,42 L12,42 Z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M43,26 L57,20 L57,44 L43,38 Z" />
+
+    <path
+        android:fillColor="#14243A"
+        android:pathData="M20,27 L35,27 L35,37 L20,37 Z" />
+
+    <!-- دتکتور دود -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72,16 C84,16 91,23 91,32 C91,41 84,47 72,47 C60,47 54,41 54,32 C54,23 60,16 72,16 Z" />
+
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M72,24 C78,24 82,28 82,33 C82,38 78,41 72,41 C66,41 63,38 63,33 C63,28 66,24 72,24 Z" />
+
+    <!-- پنل اعلام سرقت -->
+    <path
+        android:fillColor="#20C8E8"
+        android:pathData="M15,55 L48,55 L48,91 L15,91 Z" />
+
+    <path
+        android:fillColor="#14243A"
+        android:pathData="M20,60 L43,60 L43,72 L20,72 Z" />
+
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M24,78 L39,78 L39,83 L24,83 Z" />
+
+    <!-- آیفون تصویری -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M61,54 L92,54 L92,92 L61,92 Z" />
+
+    <path
+        android:fillColor="#14243A"
+        android:pathData="M66,59 L87,59 L87,76 L66,76 Z" />
+
+    <path
+        android:fillColor="#20C8E8"
+        android:pathData="M72,81 C72,78 81,78 81,81 C81,86 72,86 72,81 Z" />
+
+</vector>
