@@ -1100,6 +1100,8 @@ function icHangup(){ic.call=null;ic.answered=false;ic.lockActive=false;const top
 @media (max-width:700px){
   body:not(.intercom-active) #guideSection{display:none;}
   body:not(.intercom-active)[data-mobile-view="guide"] #guideSection{display:block!important;}
+  /* در موبایل، هنگام نمایش راهنما نوار انتخاب سیستم و ابزارها پنهان باشد. */
+  body[data-mobile-view="guide"] #mainToolbar{display:none!important;}
 }
 </style>
 </body></html>
