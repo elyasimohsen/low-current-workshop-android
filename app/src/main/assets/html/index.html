@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#172435;font:13px Tahoma,Arial}header{background:#103d6b;color:white;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{font-size:18px;margin:0}.creditTop{font-size:11px;line-height:1.8;margin-top:5px;color:#e6f2ff;font-weight:600}button{border:0;border-radius:6px;padding:9px 12px;margin:2px;background:#1765a5;color:white;cursor:pointer}.green{background:#168348}.red{background:#c62828}.gray{background:#536579}.amber{background:#b77909}.toolbar{padding:8px;background:white}main{display:grid;grid-template-columns:190px minmax(450px,1fr) 230px;gap:10px;padding:10px}.panel{background:white;border:1px solid #ccd6e1;border-radius:8px;overflow:hidden}.panel h2{font-size:13px;margin:0;padding:10px;background:#f3f6f9}.pad{padding:10px}.parts{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:430px;overflow:auto}.equipmentGroupTitle{grid-column:1/-1;background:#e8f0f8;color:#24496b;border-right:3px solid #1765a5;border-radius:5px;padding:7px 8px;font-size:11px;font-weight:700;margin-top:5px;text-align:right}.part{touch-action:manipulation;border:1px solid #d5dee8;border-radius:7px;padding:7px;text-align:center;cursor:grab}.part .pic{font-size:27px;min-height:58px;display:flex;align-items:center;justify-content:center}.part .pic img{display:block;width:100%;height:58px;object-fit:contain;background:#fff;border-radius:4px}.part b{display:block;font-size:10px;font-weight:600}#equipmentSection .part[data-type="battery"]{border:1px solid #d5dee8;border-radius:7px;padding:7px;text-align:center;background:transparent;box-shadow:none}#equipmentSection .part[data-type="battery"] .pic{font-size:27px}#equipmentSection .part[data-type="battery"] b{font-size:10px;font-weight:600}.hint,.info{font-size:10px;line-height:1.9;color:#607184}.status{background:white;padding:9px;margin-bottom:8px;border:1px solid #ccd6e1;border-radius:7px}.studentBox{background:#fff;border:1px solid #c7d8e8;border-radius:8px;padding:9px;margin:0 0 8px}.studentBox>b{display:block;color:#24496b;margin-bottom:7px}.studentGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.studentGrid label{font-size:10px;color:#526579}.studentGrid input,.projectActions select{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid #cbd5df;border-radius:5px;font:12px Tahoma;background:white;color:#172435}.projectActions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:7px}.projectActions select{flex:1;min-width:160px;margin:0}.projectActions button{margin:0}.designCredit{background:#eaf2fa;color:#24496b;border:1px solid #c7d8e8;border-radius:7px;padding:7px 10px;margin:0 0 8px;font-size:11px;font-weight:600;text-align:center}.studentTab{position:fixed;bottom:10px;right:12px;z-index:1000;background:#103d6b;color:#fff;padding:12px 18px;border-radius:22px 22px 8px 8px;box-shadow:0 3px 12px #0004;font-weight:bold}
 .studentBox{display:none;position:fixed;bottom:58px;right:12px;left:12px;z-index:999;max-width:760px;margin:0 auto;background:#fff;box-shadow:0 5px 24px #0004;border:1px solid #9bb4cc;border-radius:12px;padding:12px}
 .studentBox.open{display:block}.studentBoxHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.studentBoxHead b{color:#24496b}
-#board{direction:ltr;position:relative;touch-action:none;min-height:820px;border:1px solid #aebdcb;border-radius:8px;overflow:hidden;background:#dce4eb}#boardWorld{direction:ltr;position:relative;left:0;top:0;margin:0;width:100%;min-height:820px;transform-origin:0 0;background-color:#dce4eb;background-image:linear-gradient(#fff4 1px,transparent 1px),linear-gradient(90deg,#fff4 1px,transparent 1px);background-size:22px 22px;will-change:transform}#wires{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;pointer-events:auto;z-index:20}.wire-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:pointer}.wire{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.wire-halo{fill:none;stroke:#dce4eb;stroke-width:9;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}.wire.positive{stroke:#d71920}.wire.negative{stroke:#111111}.wire.series{stroke:#eab308;stroke-width:4}.wire.network{stroke:#2563eb;stroke-width:4}.wire.video{stroke:#9333ea;stroke-width:4}.wire.mismatch{stroke:#b45309;stroke-dasharray:6 4}.device{direction:rtl;touch-action:none;position:absolute;z-index:31;min-width:92px;padding:7px 5px 12px;border:1px solid #718096;border-radius:9px;background:linear-gradient(145deg,#fff,#dce4eb);box-shadow:0 4px 9px #0003;text-align:center;cursor:move;user-select:none}.device.selected{outline:3px solid #2684d8}.device .pic{font-size:31px}.device .nm{font-size:10px;font-weight:bold}.device .sub{font-size:9px}.device.alarm{border:2px solid red}.device.flashing{animation:flashAlarm .55s infinite alternate}@keyframes flashAlarm{from{filter:brightness(.75);box-shadow:0 0 3px #d00}to{filter:brightness(1.7);box-shadow:0 0 20px #f00}}.term{display:inline-block;border:1px solid #789;border-radius:4px;padding:3px 6px;margin:4px;font-size:9px;cursor:pointer;background:#e9f0f7}#panelDevice .term{color:#000!important}.term.chosen{outline:3px solid orange}#panelDevice{position:absolute;display:block;visibility:visible;opacity:1;z-index:29;left:12px;top:12px;width:330px;padding:6px;border:1px solid #52677c;border-radius:9px;background:linear-gradient(145deg,#f8fafc,#cbd5df);box-shadow:0 4px 10px #0003}#panelDevice.panel-selected{outline:3px solid #2684d8}#panelDevice{max-width:calc(100% - 24px);left:12px;top:12px}.panelhead{touch-action:none;background:#143d67;color:white;padding:7px;border-radius:5px;font-weight:bold;text-align:center;cursor:move;user-select:none}.zones{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}.zone{background:#25394e;color:white;border-radius:4px;text-align:center;padding:6px 2px;font-size:10px}.led{display:inline-block;width:9px;height:9px;border-radius:50%;background:#657487;margin:4px 2px}.normal{background:#16a34a}.fire{background:#dc2626}.fault{background:#eab308}.terms{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:5px}.pterm{background:#1d3045;color:white;text-align:center;border-radius:4px;padding:5px 1px;font-size:9px}.pterm .term{background:#e7eef5;color:#14283c}.sirenouts{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-top:5px}.out{background:#26394c;color:white;text-align:center;padding:5px;border-radius:4px;font-size:9px}.rightstack{display:grid;gap:9px;align-content:start}#zonesStatus div,#burglarZonesStatus div{padding:6px;border-bottom:1px solid #eee;font-size:10px}#zonePanel .status-active{background:#103d6b!important;color:#fff!important}#log{height:180px;overflow:auto;background:#101d2b;color:#e5edf7;padding:8px;font-size:10px;line-height:1.8}.err{color:#ff9b9b}.ok{color:#9cf0b5}@media(max-width:1000px) and (min-width:701px){main{grid-template-columns:minmax(145px,190px) minmax(0,1fr);}.right{grid-column:1/-1}.rightstack{grid-template-columns:repeat(3,minmax(0,1fr))}#designSection{min-width:0;width:100%}}@media(max-width:700px){.studentGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.projectActions button{flex:1 1 28%}.projectActions select{flex:1 1 100%}body{font-size:12px}header{gap:8px}main{display:flex;flex-direction:column;padding:6px;gap:7px}.parts{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:3px}.toolbar button{flex:1 1 30%;font-size:11px;padding:8px 5px}#board{min-height:820px;overflow:auto}#panelDevice{width:min(360px,calc(100% - 24px));left:12px;top:12px}.rightstack{grid-template-columns:1fr}footer{margin:0 6px 8px}}
+#board{direction:ltr;position:relative;touch-action:none;min-height:820px;border:1px solid #aebdcb;border-radius:8px;overflow:hidden;background:#dce4eb}#boardWorld{direction:ltr;position:relative;left:0;top:0;margin:0;width:100%;min-height:820px;transform-origin:0 0;background-color:#dce4eb;background-image:linear-gradient(#fff4 1px,transparent 1px),linear-gradient(90deg,#fff4 1px,transparent 1px);background-size:22px 22px;will-change:transform}#wires{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;pointer-events:auto;z-index:20}.wire-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:pointer}.wire{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.wire-halo{fill:none;stroke:#dce4eb;stroke-width:9;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}.wire.positive{stroke:#dc2626}.wire.negative{stroke:#111111}.wire.series{stroke:#d97706;stroke-width:4}.wire.network{stroke:#2563eb;stroke-width:4}.wire.video{stroke:#9333ea;stroke-width:4}.wire.mismatch{stroke:#b45309;stroke-dasharray:6 4}.wire.color-0{stroke:#2563eb}.wire.color-1{stroke:#dc2626}.wire.color-2{stroke:#059669}.wire.color-3{stroke:#9333ea}.wire.color-4{stroke:#d97706}.wire.color-5{stroke:#0891b2}.wire.color-6{stroke:#db2777}.wire.color-7{stroke:#4f46e5}.device{direction:rtl;touch-action:none;position:absolute;z-index:31;min-width:92px;padding:7px 5px 12px;border:1px solid #718096;border-radius:9px;background:linear-gradient(145deg,#fff,#dce4eb);box-shadow:0 4px 9px #0003;text-align:center;cursor:move;user-select:none}.device.selected{outline:3px solid #2684d8}.device .pic{font-size:31px}.device .nm{font-size:10px;font-weight:bold}.device .sub{font-size:9px}.device.alarm{border:2px solid red}.device.flashing{animation:flashAlarm .55s infinite alternate}@keyframes flashAlarm{from{filter:brightness(.75);box-shadow:0 0 3px #d00}to{filter:brightness(1.7);box-shadow:0 0 20px #f00}}.term{display:inline-block;border:1px solid #789;border-radius:4px;padding:3px 6px;margin:4px;font-size:9px;cursor:pointer;background:#e9f0f7}#panelDevice .term{color:#000!important}.term.chosen{outline:3px solid orange}#panelDevice{position:absolute;display:block;visibility:visible;opacity:1;z-index:29;left:12px;top:12px;width:330px;padding:6px;border:1px solid #52677c;border-radius:9px;background:linear-gradient(145deg,#f8fafc,#cbd5df);box-shadow:0 4px 10px #0003}#panelDevice.panel-selected{outline:3px solid #2684d8}#panelDevice{max-width:calc(100% - 24px);left:12px;top:12px}.panelhead{touch-action:none;background:#143d67;color:white;padding:7px;border-radius:5px;font-weight:bold;text-align:center;cursor:move;user-select:none}.zones{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}.zone{background:#25394e;color:white;border-radius:4px;text-align:center;padding:6px 2px;font-size:10px}.led{display:inline-block;width:9px;height:9px;border-radius:50%;background:#657487;margin:4px 2px}.normal{background:#16a34a}.fire{background:#dc2626}.fault{background:#eab308}.terms{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:5px}.pterm{background:#1d3045;color:white;text-align:center;border-radius:4px;padding:5px 1px;font-size:9px}.pterm .term{background:#e7eef5;color:#14283c}.sirenouts{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-top:5px}.out{background:#26394c;color:white;text-align:center;padding:5px;border-radius:4px;font-size:9px}.rightstack{display:grid;gap:9px;align-content:start}#zonesStatus div,#burglarZonesStatus div{padding:6px;border-bottom:1px solid #eee;font-size:10px}#zonePanel .status-active{background:#103d6b!important;color:#fff!important}#log{height:180px;overflow:auto;background:#101d2b;color:#e5edf7;padding:8px;font-size:10px;line-height:1.8}.err{color:#ff9b9b}.ok{color:#9cf0b5}@media(max-width:1000px) and (min-width:701px){main{grid-template-columns:minmax(145px,190px) minmax(0,1fr);}.right{grid-column:1/-1}.rightstack{grid-template-columns:repeat(3,minmax(0,1fr))}#designSection{min-width:0;width:100%}}@media(max-width:700px){.studentGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.projectActions button{flex:1 1 28%}.projectActions select{flex:1 1 100%}body{font-size:12px}header{gap:8px}main{display:flex;flex-direction:column;padding:6px;gap:7px}.parts{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:3px}.toolbar button{flex:1 1 30%;font-size:11px;padding:8px 5px}#board{min-height:820px;overflow:auto}#panelDevice{width:min(360px,calc(100% - 24px));left:12px;top:12px}.rightstack{grid-template-columns:1fr}footer{margin:0 6px 8px}}
 footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border-radius:8px;text-align:center;line-height:1.9;font-size:11px}footer b{font-size:12px}
 
 #mobileNav{display:none}
@@ -30,6 +30,15 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
   body[data-mobile-view="reports"] #rightSection #logPanel,
   body[data-mobile-view="reports"] #rightSection #soundPanel{display:block}
   #rightSection{grid-template-columns:1fr!important}
+  #guideSection{display:none;margin:6px;padding:12px;background:#fff;border:1px solid #ccd6e1;border-radius:9px;line-height:2}
+  body[data-mobile-view="guide"] #guideSection{display:block}
+  body[data-mobile-view="guide"] main{display:none!important}
+  #guideSection .guideIntro{background:#eaf2fa;border-right:4px solid #1765a5;padding:10px;border-radius:7px;margin-bottom:10px}
+  #guideSection details{border:1px solid #d5dee8;border-radius:7px;margin:8px 0;background:#fff;overflow:hidden}
+  #guideSection summary{cursor:pointer;padding:10px;background:#f3f6f9;color:#17466f;font-weight:bold}
+  #guideSection details .guideBody{padding:10px;font-size:12px;color:#34465a}
+  #guideSection ol,#guideSection ul{padding-right:20px;margin:5px 0}
+  #guideSection .guideNote{background:#fff7e6;border:1px solid #f0d49a;border-radius:6px;padding:8px;margin-top:8px}
   #designSection .status{font-size:11px}
   #board{height:calc(100dvh - 205px);min-height:560px;max-height:none;overflow:hidden;overscroll-behavior:contain}
   #boardWorld{left:0;top:0;margin:0;width:1200px;min-width:1200px;height:1200px;min-height:1200px}
@@ -41,7 +50,7 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
   .device .term{padding:3px 5px;margin:3px;font-size:9px}
   .term{padding:5px 7px;margin:3px;font-size:10px;min-height:25px}
   .panelhead{padding:7px;font-size:10px}
-  #mobileNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:1000;bottom:0;left:0;right:0;padding:5px 3px calc(5px + env(safe-area-inset-bottom));background:#103d6b;box-shadow:0 -3px 12px #0003;gap:2px}
+  #mobileNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;z-index:1000;bottom:0;left:0;right:0;padding:5px 3px calc(5px + env(safe-area-inset-bottom));background:#103d6b;box-shadow:0 -3px 12px #0003;gap:2px}
   #mobileNav button{margin:0;padding:8px 1px;min-width:0;min-height:44px;border-radius:6px;background:#28577f;color:#fff;font-size:clamp(8px,2.35vw,10px);white-space:nowrap;overflow:hidden;text-overflow:clip}
   #mobileNav button.active{background:#fff;color:#103d6b;font-weight:bold;outline:2px solid #8fc4ef}
   body[data-mobile-view="panel"] #panelDevice{outline:3px solid #e5a000;box-shadow:0 0 0 5px #e5a00033,0 4px 10px #0003}
@@ -110,6 +119,9 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
   #mobileNav{display:grid;}
   body.intercom-active{padding-bottom:0!important;}
   body.intercom-active #mobileNav{display:grid!important;}
+  body.intercom-active #guideSection{position:relative;display:none;margin:8px;padding:12px;background:#fff;border:1px solid #ccd6e1;border-radius:9px;line-height:2}
+  body.intercom-active[data-mobile-view="guide"] #guideSection{display:block!important}
+  body.intercom-active[data-mobile-view="guide"] #intercomModule{display:none!important}
   /* در اپلیکیشن آیفون، فقط دکمه شناور مخصوص دسکتاپ مخفی شود؛ تب پایین فعال می‌ماند. */
   body.intercom-active #intercomModule #icStudentHost > #studentTab{display:none!important;}
   body.intercom-active #intercomModule{padding:6px!important;min-width:0;width:100%;overflow-x:hidden;}
@@ -175,6 +187,79 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
 <header><div><h1>کارگاه مجازی تاسیسات جریان ضعیف</h1></div></header>
 <div class="toolbar" id="mainToolbar"><button class="system-select" onclick="closeIntercom();setSystemMode('fire')">اعلام حریق</button><button class="system-select" onclick="closeIntercom();setSystemMode('burglar')">اعلام سرقت</button><button class="system-select" onclick="closeIntercom();setSystemMode('cctv')">دوربین مداربسته</button><button class="green system-select" onclick="openIntercom()">آیفون صوتی و تصویری</button><button class="green project-action" onclick="saveStudentProject()">ذخیره پروژه</button><button class="gray project-action" type="button" onclick="document.getElementById('projectFileInput').click()">بازکردن پروژه</button><button class="green intercom-toolbar-only" style="display:none" onclick="icCheck()">بررسی اتصالات</button><button class="gray intercom-toolbar-only" style="display:none" onclick="icClearWires()">پاک کردن سیم‌ها</button><button class="gray project-action" id="newDesignBtn" onclick="newDesignCurrent()">مدار جدید</button><button class="system-control" onclick="checkCircuit()">بررسی مدار</button><button class="green system-control" onclick="startSystem()">شروع بهره‌برداری</button><button class="red system-control" id="fireTriggerBtn" disabled onclick="triggerFire()">تحریک حریق تجهیز انتخاب‌شده</button><button class="red system-control" id="burglarTriggerBtn" style="display:none" disabled onclick="triggerBurglar()">تحریک تجهیز انتخاب‌شده</button><button class="amber system-control" id="burglarArmBtn" data-system="burglar" style="display:none" onclick="toggleBurglarArm()">فعال‌سازی دزدگیر</button><button class="amber system-control" onclick="silence()">قطع صدای آژیر</button><button class="green system-control" onclick="resetAlarm()">بازنشانی</button><button class="amber system-control" onclick="toggleAC()">قطع/وصل برق AC</button><button class="amber system-control" onclick="toggleBattery()">قطع/وصل باتری</button><button class="gray" onclick="clearWires()">پاک‌کردن سیم‌ها</button><button class="amber cctv-tool" style="display:none" onclick="cctvCheck()">بررسی اتصالات دوربین</button><button class="green cctv-tool" style="display:none" onclick="cctvRun()">اجرای نمایش تصویر</button><button class="gray cctv-tool" style="display:none" onclick="cctvStop()">توقف نمایش</button></div>
 <input id="projectFileInput" type="file" accept=".faproj,.json,application/json" style="display:none" onchange="openStudentProjectFile(event)">
+<section id="guideSection" dir="rtl" aria-label="راهنمای استفاده از اپلیکیشن">
+  <h2 style="margin:0 0 8px;color:#17466f">راهنمای استفاده از کارگاه مجازی</h2>
+  <div class="guideIntro">به کارگاه مجازی تأسیسات جریان ضعیف خوش آمدید. این راهنما به شما کمک می‌کند تجهیزات را در محیط طراحی قرار دهید، اتصالات آموزشی را رسم کنید و نتیجه کار را بررسی و ذخیره کنید. برای مطالعه هر موضوع، عنوان آن را لمس کنید.</div>
+
+  <details open><summary>۱. آشنایی با محیط برنامه</summary><div class="guideBody">
+    <p>کارگاه مجازی یک محیط تمرینی برای آشنایی با تجهیزات و اصول اتصال در سیستم‌های جریان ضعیف است. چهار بخش اصلی برنامه عبارت‌اند از:</p>
+    <ul><li><b>اعلام حریق:</b> تمرین چیدمان و اتصال تجهیزات مرتبط با سامانه اعلام حریق.</li><li><b>اعلام سرقت:</b> آشنایی با پنل مرکزی، حسگرها، آژیر، اسپیکر و ورودی‌ها و خروجی‌های سامانه.</li><li><b>دوربین مداربسته:</b> تمرین جانمایی دوربین‌ها و تجهیزات ضبط و انتقال تصویر.</li><li><b>آیفون صوتی و تصویری:</b> تمرین اتصال پنل ورودی، گوشی‌ها، منبع تغذیه، سوئیچر و قفل بازکن.</li></ul>
+    <p>برای تغییر سیستم، از انتخاب‌گر سیستم در بالای برنامه استفاده کنید. در تلفن همراه، نوار پایین صفحه راه دسترسی به بخش‌های «تجهیزات»، «محیط طراحی»، «وضعیت»، «گزارش»، «مشخصات» و «راهنما» است. با لمس هر عنوان، همان بخش نمایش داده می‌شود.</p>
+  </div></details>
+
+  <details><summary>۲. انتخاب و قرار دادن تجهیزات</summary><div class="guideBody">
+    <ol><li>سیستم آموزشی موردنظر را انتخاب کنید.</li><li>از نوار پایین وارد بخش «تجهیزات» شوید تا کتابخانه تجهیزات همان سیستم نمایش داده شود.</li><li>گروه و تجهیز موردنظر را پیدا کنید. در صورت وجود گزینه «نمایش تصویر واقعی تجهیز»، می‌توانید برای آشنایی بیشتر تصویر آن را ببینید.</li><li>تجهیز را انتخاب کنید و محل قرارگیری آن را در صفحه طراحی مشخص کنید؛ در تجهیزاتی که قابلیت کشیدن دارند، می‌توانید کارت تجهیز را به صفحه طراحی بکشید.</li><li>برای خوانایی نقشه، بین تجهیزات فاصله کافی بگذارید و تا حد امکان آن‌ها را مرتب بچینید.</li></ol>
+    <div class="guideNote">نکته: پیش از سیم‌کشی، نام تجهیز و ترمینال‌های آن را بررسی کنید. جانمایی درست، خواندن نقشه و پیدا کردن مسیر سیم‌ها را آسان‌تر می‌کند.</div>
+  </div></details>
+
+  <details><summary>۳. سیم‌کشی و اتصال ترمینال‌ها</summary><div class="guideBody">
+    <p>اتصال‌ها باید بر اساس نقشه و وظیفه هر ترمینال انجام شوند. در روش انتخاب ترمینال، ابتدا ترمینال مبدأ و سپس ترمینال مقصد را لمس کنید تا مسیر اتصال رسم شود.</p>
+    <ol><li>ترمینال خروجی یا مبدأ را روی تجهیز اول انتخاب کنید.</li><li>ترمینال ورودی یا مقصد را روی تجهیز دوم انتخاب کنید.</li><li>پس از رسم سیم، مسیر و دو سر اتصال را بررسی کنید تا سیم به ترمینال درست رسیده باشد.</li><li>برای ترمینال‌های دارای قطب مثبت و منفی، قطبیت را مطابق علائم پنل و نقشه رعایت کنید.</li><li>برای مسیرهای چندرشته‌ای، هر رشته را جداگانه و با توجه به کاربرد آن متصل کنید.</li></ol>
+    <p>رنگ سیم‌ها برای آسان‌تر شدن تشخیص مسیرها و نوع اتصال در نظر گرفته شده است؛ با این حال، رنگ به‌تنهایی ملاک انتخاب ترمینال نیست و باید برچسب و عملکرد ترمینال را هم بررسی کنید.</p>
+    <div class="guideNote">هشدار آموزشی: پیش از اجرای واقعی هر مدار، نقشه سازنده و دستورالعمل فنی تجهیزات را ملاک قرار دهید. این شبیه‌ساز جایگزین آموزش عملی ایمن و بررسی تخصصی مدار واقعی نیست.</div>
+  </div></details>
+
+  <details><summary>۴. بزرگ‌نمایی و کوچک‌نمایی محیط طراحی</summary><div class="guideBody">
+    <p>برای مشاهده دقیق‌تر تجهیزات و مسیر سیم‌ها یا دیدن بخش بزرگ‌تری از نقشه، می‌توانید محیط طراحی را زوم کنید.</p>
+    <ul>
+      <li><b>در تلفن همراه:</b> دو انگشت را روی محیط طراحی قرار دهید و آن‌ها را از هم دور کنید تا تصویر بزرگ‌تر شود؛ برای کوچک‌نمایی، دو انگشت را به هم نزدیک کنید.</li>
+      <li><b>در رایانه:</b> نشانگر ماوس را روی محیط طراحی قرار دهید و چرخ ماوس را بچرخانید تا بزرگ‌نمایی یا کوچک‌نمایی انجام شود.</li>
+      <li>برای جابه‌جایی نمای نقشه، در فضای خالی محیط طراحی بکشید.</li>
+    </ul>
+    <div class="guideNote">زوم فقط اندازه نمایش نقشه را تغییر می‌دهد و جای تجهیزات یا اتصال‌های ثبت‌شده را تغییر نمی‌دهد.</div>
+  </div></details>
+
+  <details><summary>۵. حذف سیم و مدیریت اتصالات</summary><div class="guideBody">
+    <p>اگر سیمی اشتباه رسم شده یا دیگر به آن نیاز ندارید، می‌توانید همان سیم را از محیط طراحی حذف کنید.</p>
+    <ol>
+      <li>مسیر سیم موردنظر را در محیط طراحی پیدا کنید.</li>
+      <li>روی سیم، در همان مسیر قابل مشاهده، <b>دو بار پشت سر هم لمس یا کلیک</b> کنید تا آن اتصال حذف شود.</li>
+      <li>پس از حذف، بررسی کنید سیم درست انتخاب شده باشد و اتصال‌های دیگر باقی مانده باشند.</li>
+      <li>اگر لازم است، اتصال را دوباره از ترمینال مبدأ به ترمینال مقصد رسم کنید.</li>
+      <li>در پایان، بخش «وضعیت» را بررسی کنید تا از نتیجه تغییرات مطمئن شوید.</li>
+    </ol>
+    <div class="guideNote">حذف سیم، اتصال الکتریکی همان مسیر را نیز از مدار شبیه‌سازی حذف می‌کند. در حذف سیم‌های نزدیک به هم دقت کنید تا اتصال اشتباهی پاک نشود.</div>
+  </div></details>
+
+  <details><summary>۶. بررسی وضعیت مدار و پیام‌های خطا</summary><div class="guideBody">
+    <p>پس از پایان چیدمان و سیم‌کشی، به بخش «وضعیت» بروید و پیام‌های نمایش‌داده‌شده را بخوانید. بخش وضعیت برای مشاهده نتیجه بررسی آموزشی مدار و شناسایی ایرادهای احتمالی است.</p>
+    <p>در صورت مشاهده هشدار، این موارد را به‌ترتیب بررسی کنید:</p>
+    <ol><li>آیا همه تجهیزات لازم در صفحه قرار گرفته‌اند؟</li><li>آیا سیم‌ها به ترمینال‌های درست متصل شده‌اند؟</li><li>آیا قطب مثبت و منفی، در جاهایی که اهمیت دارد، رعایت شده است؟</li><li>آیا مسیر موردنیاز کامل است و اتصال ناخواسته یا سیم جاافتاده وجود ندارد؟</li><li>آیا نوع تجهیز و ترمینال انتخاب‌شده با نقشه تمرین مطابقت دارد؟</li></ol>
+    <p>برای جزئیات بیشتر، بخش «گزارش» و پیام‌های ثبت‌شده را نیز بررسی کنید. پس از اصلاح، دوباره وضعیت مدار را مشاهده کنید.</p>
+  </div></details>
+
+  <details><summary>۷. ثبت مشخصات دانش‌آموز و مدیریت پروژه</summary><div class="guideBody">
+    <p>برای ثبت تمرین، از تب «مشخصات» استفاده کنید و اطلاعات خواسته‌شده دانش‌آموز و پروژه را وارد کنید. بهتر است عنوان تمرین و نام دانش‌آموز را دقیق بنویسید تا فایل ذخیره‌شده به‌سادگی قابل شناسایی باشد.</p>
+    <ol><li>فرم مشخصات را باز کنید و اطلاعات را تکمیل کنید.</li><li>پیش از ذخیره، از کامل بودن اطلاعات و درست بودن عنوان پروژه مطمئن شوید.</li><li>گزینه «ذخیره پروژه» را انتخاب کنید و مراحل نمایش‌داده‌شده را انجام دهید.</li><li>برای ادامه تمرین قبلی، از گزینه «باز کردن پروژه» استفاده و فایل ذخیره‌شده را انتخاب کنید.</li></ol>
+    <div class="guideNote">پیشنهاد: پس از هر مرحله مهم، یک نسخه از پروژه ذخیره کنید تا در صورت نیاز بتوانید تمرین را از همان مرحله ادامه دهید.</div>
+  </div></details>
+
+  <details><summary>۸. تمرین پیشنهادی برای هنرجویان</summary><div class="guideBody">
+    <ol><li>یک سیستم را انتخاب و تجهیزات موردنیاز تمرین را مشخص کنید.</li><li>تجهیزات را با فاصله مناسب روی صفحه طراحی بچینید.</li><li>پیش از رسم سیم‌ها، ترمینال‌های موردنیاز را از روی علائم و نقشه شناسایی کنید.</li><li>اتصالات را مرحله‌به‌مرحله رسم کنید و بعد از هر چند اتصال، مسیرها را بازبینی کنید.</li><li>وضعیت و گزارش مدار را بررسی و خطاهای احتمالی را اصلاح کنید.</li><li>مشخصات تمرین را ثبت و پروژه را ذخیره کنید.</li></ol>
+    <p><b>معیار ارزیابی تمرین:</b> انتخاب درست تجهیزات، رعایت ترمینال‌ها و قطبیت، نظم و خوانایی سیم‌کشی، کامل بودن اتصالات، توجه به پیام‌های وضعیت و ذخیره صحیح پروژه.</p>
+  </div></details>
+
+  <details><summary>۹. نکات ایمنی و استفاده صحیح</summary><div class="guideBody">
+    <ul><li>این برنامه یک شبیه‌ساز آموزشی است؛ اتصال‌های رسم‌شده به معنی مجاز بودن اجرای همان مدار در دنیای واقعی نیست.</li><li>در کار عملی، برق و منبع تغذیه را طبق دستور مربی و دستورالعمل سازنده مدیریت کنید.</li><li>هیچ‌گاه صرفاً بر اساس رنگ سیم یا ظاهر نقشه، اتصال واقعی انجام ندهید؛ شماره و نام ترمینال‌ها و نقشه فنی را بررسی کنید.</li><li>از تغییر سیم‌بندی تجهیزات واقعی بدون آموزش، مجوز و نظارت فرد متخصص خودداری کنید.</li><li>تمرین‌ها را مرحله‌به‌مرحله انجام دهید و قبل از تحویل، نتیجه را بازبینی کنید.</li></ul>
+  </div></details>
+
+  <details><summary>۱۰. طراح و توسعه‌دهنده</summary><div class="guideBody">
+    <p><b>طراح و توسعه‌دهنده:</b> محسن الیاسی شیخلر</p>
+    <p>هنرآموز هنرستان امام صادق (ع) نیک‌پی</p>
+  </div></details>
+
+  <p style="font-size:10px;color:#607184;text-align:center;margin:12px 0 0">کارگاه مجازی تأسیسات جریان ضعیف — راهنمای آموزشی</p>
+</section>
 <main><aside class="panel" id="equipmentSection"><h2>کتابخانه تجهیزات</h2><div class="pad"><div class="pad" style="padding:0 0 8px"><button class="red" type="button" onclick="deleteSelected()">حذف تجهیز انتخاب‌شده</button></div><div class="parts">
 <div class="equipmentGroupTitle" data-system="fire">تجهیزات اعلام حریق</div>
 <div class="part" draggable="true" data-type="smoke" data-system="fire"><div class="pic">◉</div><b>دتکتور دود</b></div><div class="part" draggable="true" data-type="heat" data-system="fire"><div class="pic">♨</div><b>دتکتور حرارتی</b></div><div class="part" draggable="true" data-type="combined" data-system="fire"><div class="pic">◉♨</div><b>دتکتور ترکیبی دود و حرارت</b></div><div class="part" draggable="true" data-type="manual" data-system="fire"><div class="pic">▣</div><b>شستی اعلام حریق</b></div><div class="part" draggable="true" data-type="eol" data-system="fire"><div class="pic">Ω</div><b>مقاومت انتهایی خط</b></div><div class="part" draggable="true" data-type="battery" data-system="shared"><div class="pic">▰</div><b>باتری پشتیبان</b></div>
@@ -198,8 +283,8 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
 <div class="part cctv-equipment" style="display:none" draggable="true" data-type="psu"><div class="pic">🔌</div><b>منبع تغذیه مرکزی</b></div>
 <div class="part cctv-equipment" style="display:none" draggable="true" data-type="monitor"><div class="pic">🖥️</div><b>مانیتور</b></div>
 <div class="equipmentGroupTitle" data-system="shared">خبرکننده‌ها</div>
-<div class="part" draggable="true" data-type="siren" data-system="shared"><div class="pic">🔊</div><b>آژیر</b></div><div class="part" draggable="true" data-type="strobe" data-system="shared"><div class="pic">▣</div><b>فلاشر</b></div><div class="part" draggable="true" data-type="combo" data-system="shared"><div class="pic">🔊</div><b>آژیر فلاشر ترکیبی</b></div><div class="part" draggable="true" data-type="speaker" data-system="hidden" style="display:none"><div class="pic">🔈</div><b>اسپیکر</b></div></div><p class="hint">در گوشی، ابتدا تجهیز را لمس کنید و سپس محل قرارگیری آن را در محیط طراحی لمس کنید؛ در رایانه می‌توانید تجهیز را بکشید. تجهیزات را برای جابه‌جایی لمس کرده و حرکت دهید. تجهیز را به محیط بکشید. برای سیم‌کشی ابتدا ترمینال پنل یا تجهیز مبدأ و سپس ترمینال مقصد را انتخاب کنید. هر دو سر اتصال باید انتخاب شوند. مسیر سیم‌ها با زاویه ۹۰ درجه رسم می‌شود. در تجهیزات پلاریته‌دار (+ به + و − به −) رعایت شود؛ اسپیکر پلاریته ندارد و دو سیم آن به دو ترمینال SPEAKER وصل می‌شود. اتصال سری حسگرهای دزدگیر با سیم زرد نمایش داده می‌شود؛ هر حسگر اعلام سرقت چهار ترمینال دارد: +12V و GND برای تغذیه از AUX و NC و COM برای مدار زون. پنل سرقت برای هر زون دو ترمینال مستقل Z و COM همان زون دارد (Z1/COM1 تا Z4/COM4). در اتصال سری تحریک هر حسگر زون را تحریک می‌کند و در اتصال موازی باید همه حسگرهای همان زون تحریک شوند. سیم مثبت قرمز و سیم منفی مشکی است. در دوربین مداربسته، سیم شبکه آبی، مسیر تصویر HDMI بنفش، تغذیه مثبت قرمز و منفی مشکی است؛ اتصال نامشخص یا ناسازگار با خط نارنجی نمایش داده می‌شود. پنل را نیز از نوار بالایی آن می‌توانید جابه‌جا کنید.</p></div></aside>
-<section id="designSection"><div class="status">وضعیت: <b id="state">خاموش</b>　 مدار: <b id="circuit">بررسی‌نشده</b>　 ترمینال انتخاب‌شده: <b id="pending">ندارد</b></div><div class="designCredit">طراح و توسعه‌دهنده: محسن الیاسی شیخلر | هنرآموز هنرستان امام صادق (ع) نیک‌پی</div>
+<div class="part" draggable="true" data-type="siren" data-system="shared"><div class="pic">🔊</div><b>آژیر</b></div><div class="part" draggable="true" data-type="strobe" data-system="shared"><div class="pic">▣</div><b>فلاشر</b></div><div class="part" draggable="true" data-type="combo" data-system="shared"><div class="pic">🔊</div><b>آژیر فلاشر ترکیبی</b></div><div class="part" draggable="true" data-type="speaker" data-system="hidden" style="display:none"><div class="pic">🔈</div><b>اسپیکر</b></div></div></div></aside>
+<section id="designSection"><div class="status">وضعیت: <b id="state">خاموش</b>　 مدار: <b id="circuit">بررسی‌نشده</b>　 ترمینال انتخاب‌شده: <b id="pending">ندارد</b></div><div class="designCredit"></div>
 <button id="studentTab" class="studentTab" type="button" onclick="toggleStudentPanel()">مشخصات دانش‌آموز</button>
 <div class="studentBox" id="studentBox">
 <div class="studentBoxHead"><b>مشخصات دانش‌آموز و پروژه</b><button type="button" class="gray" onclick="toggleStudentPanel()">بستن</button></div>
@@ -231,6 +316,7 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
 </div>
 </div></div></section>
 <aside class="right rightstack" id="rightSection"><div class="panel" id="zonePanel"><h2>وضعیت دستگاه</h2><div class="pad" id="zonesStatus"></div><div class="pad" id="burglarZonesStatus" style="display:none"></div><div class="pad" id="cctvDevicesStatus" style="display:none"></div></div><div class="panel" id="selectedPanel"><h2>تجهیز انتخاب‌شده</h2><div class="pad info" id="props">یک تجهیز را انتخاب کنید.</div></div><div class="panel" id="logPanel"><h2>گزارش رویدادها</h2><div class="pad"><div id="log"></div></div></div><div class="panel" id="soundPanel"><h2>صدای هشدار</h2><div class="pad info" id="sound">خاموش</div></div></aside></main>
+
 <section id="intercomModule" dir="rtl" style="display:none;padding:12px;background:#edf2f7;min-height:100vh">
  <div class="icLayout">
   <aside class="panel" id="icEquipmentPanel"><h2>کتابخانه تجهیزات</h2><div class="pad"><div class="pad" style="padding:0 0 8px"><button class="red" type="button" onclick="icDeleteSelected()">حذف تجهیز انتخاب‌شده</button></div><div class="icParts" id="icParts">
@@ -241,8 +327,8 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
    <div class="icPart" role="button" tabindex="0" draggable="true" data-kind="psu"><img data-ic-image="psu" alt="دستگاه تغذیه"><b>دستگاه تغذیه</b><button type="button" class="previewBtn" onclick="event.stopPropagation();showIntercomGallery('psu')">نمایش تصویر واقعی</button></div>
    <div class="icPart" role="button" tabindex="0" draggable="true" data-kind="lock"><img data-ic-image="lock" alt="قفل بازکن"><b>قفل بازکن</b><button type="button" class="previewBtn" onclick="event.stopPropagation();showIntercomGallery('lock')">نمایش تصویر واقعی</button></div>
    <div class="icPart" role="button" tabindex="0" draggable="true" data-kind="switcher"><img data-ic-image="switcher" alt="سوئیچر ۱ به ۴"><b>سوئیچر ۱ به ۴</b><button type="button" class="previewBtn" onclick="event.stopPropagation();showIntercomGallery('switcher')">نمایش تصویر واقعی</button></div>
-  </div><p class="hint">مانند سایر سیستم‌ها، تجهیز را از کتابخانه انتخاب کنید و سپس محل قرارگیری آن را در صفحه طراحی مشخص کنید؛ همچنین می‌توانید کارت تجهیز را با ماوس به صفحه بکشید. برای سیم‌کشی دو ترمینال را به‌ترتیب انتخاب کنید.</p></div></aside>
-  <section class="panel" id="icDesignPanel"><div class="pad"><div class="status">وضعیت: <b id="icState">آماده‌به‌کار</b>　 مدار: <b id="icCircuit">بررسی‌نشده</b></div><div class="designCredit">طراح و توسعه‌دهنده: محسن الیاسی شیخلر | هنرآموز هنرستان امام صادق (ع) نیک‌پی</div><div class="icWorkspaceTools"><button type="button" class="gray" onclick="icToggleGrid()">شبکه راهنما</button><button type="button" class="gray" onclick="icUndoWire()">بازگشت آخرین اتصال</button></div><div class="icWireLegend" aria-label="دسته‌بندی رنگ سیم‌ها"><span><i style="background:#eab308"></i> تصویر</span><span><i style="background:#d71920"></i> مثبت</span><span><i style="background:#171717"></i> منفی</span><span><i style="background:#f8fafc;border:1px solid #94a3b8"></i> صوت</span><span><i style="background:#16a34a"></i> B1</span><span><i style="background:#2563eb"></i> B2</span><span><i style="background:#f97316"></i> B3</span><span><i style="background:#92400e"></i> B4</span><span><i style="background:#ec4899"></i> ۱۲V AC-1</span><span><i style="background:#9ca3af"></i> ۱۲V AC-2</span><span><i style="background:#7c3aed"></i> قفل L1</span><span><i style="background:#475569"></i> قفل L2</span><span><i style="background:#2563eb"></i> A صوتی</span><span><i style="background:#f8fafc;border:1px solid #94a3b8"></i> B صوتی</span><span><i style="background:#eab308"></i> C صوتی</span><span><i style="background:#16a34a"></i> D1 تا D4 فراخوان صوتی</span><span><i style="background:#7c3aed"></i> E قفل</span><span><i style="background:#ec4899"></i> F / 12V AC</span></div><div id="icBoard"><div id="icWorld"><svg id="icWires"></svg><div class="hint icEmptyHint">تجهیزات را از کتابخانه انتخاب کنید؛ سپس آن‌ها را روی صفحه جابه‌جا کنید.</div></div></div><div id="icSelected" class="status">تجهیزی انتخاب نشده است.</div></div></section>
+  </div></div></aside>
+  <section class="panel" id="icDesignPanel"><div class="pad"><div class="status">وضعیت: <b id="icState">آماده‌به‌کار</b>　 مدار: <b id="icCircuit">بررسی‌نشده</b></div><div class="designCredit"></div><div class="icWorkspaceTools"><button type="button" class="gray" onclick="icToggleGrid()">شبکه راهنما</button><button type="button" class="gray" onclick="icUndoWire()">بازگشت آخرین اتصال</button></div><div class="icWireLegend" aria-label="دسته‌بندی رنگ سیم‌ها"><span><i style="background:#eab308"></i> تصویر</span><span><i style="background:#d71920"></i> مثبت</span><span><i style="background:#171717"></i> منفی</span><span><i style="background:#f8fafc;border:1px solid #94a3b8"></i> صوت</span><span><i style="background:#16a34a"></i> B1</span><span><i style="background:#2563eb"></i> B2</span><span><i style="background:#f97316"></i> B3</span><span><i style="background:#92400e"></i> B4</span><span><i style="background:#ec4899"></i> ۱۲V AC-1</span><span><i style="background:#9ca3af"></i> ۱۲V AC-2</span><span><i style="background:#7c3aed"></i> قفل L1</span><span><i style="background:#475569"></i> قفل L2</span><span><i style="background:#2563eb"></i> A صوتی</span><span><i style="background:#f8fafc;border:1px solid #94a3b8"></i> B صوتی</span><span><i style="background:#eab308"></i> C صوتی</span><span><i style="background:#16a34a"></i> D1 تا D4 فراخوان صوتی</span><span><i style="background:#7c3aed"></i> E قفل</span><span><i style="background:#ec4899"></i> F / 12V AC</span></div><div id="icBoard"><div id="icWorld"><svg id="icWires"></svg><div class="hint icEmptyHint">تجهیزات را از کتابخانه انتخاب کنید؛ سپس آن‌ها را روی صفحه جابه‌جا کنید.</div></div></div><div id="icSelected" class="status">تجهیزی انتخاب نشده است.</div></div></section>
   <aside class="panel" id="icStatusPanel"><h2>وضعیت دستگاه و آزمایش عملکرد</h2><div class="pad"><div id="icStatus" class="status">در انتظار نصب تجهیزات</div><div class="status"><b>آزمایش فراخوان چهارواحدی</b><div class="hint">انتخاب دکمه پنل، فقط گوشی همان واحد را فعال می‌کند.</div><div class="icCallGrid"><button onclick="icCall(1)">فراخوان واحد ۱</button><button onclick="icCall(2)">فراخوان واحد ۲</button><button onclick="icCall(3)">فراخوان واحد ۳</button><button onclick="icCall(4)">فراخوان واحد ۴</button></div><div id="icCallState">تماسی برقرار نیست.</div><div class="icCallGrid"><button class="green" onclick="icAnswer()">پاسخ‌گویی</button><button class="amber" id="icUnlockBtn" onclick="icUnlock()">بازکردن در</button><button class="gray" onclick="icHangup()">پایان تماس</button></div></div></div></aside>
   <aside class="panel" id="icStudentPanel" style="display:none"><div class="pad"><div id="icStudentHost"></div></div></aside>
  </div>
@@ -324,19 +410,22 @@ footer{margin:0 10px 12px;padding:10px 14px;background:#103d6b;color:#fff;border
   <button type="button" data-view="status" onclick="setMobileView('status')">وضعیت</button>
   <button type="button" data-view="reports" onclick="setMobileView('reports')">گزارش</button>
   <button type="button" data-view="student" onclick="setMobileView('student')">مشخصات</button>
+  <button type="button" data-view="guide" onclick="setMobileView('guide')">راهنما</button>
 </nav>
 
 <script>
 
 window.setMobileView=function(view){
   if(document.body.classList.contains('intercom-active')){
-    var ep=document.getElementById('icEquipmentPanel'),dp=document.getElementById('icDesignPanel'),sp=document.getElementById('icStatusPanel'),xp=document.getElementById('icStudentPanel'),sb=document.getElementById('studentBox');
+    var ep=document.getElementById('icEquipmentPanel'),dp=document.getElementById('icDesignPanel'),sp=document.getElementById('icStatusPanel'),xp=document.getElementById('icStudentPanel'),sb=document.getElementById('studentBox'),guide=document.getElementById('guideSection');
     [ep,dp,sp,xp].forEach(function(el){if(el)el.style.display='none'});
+    if(guide)guide.style.display=view==='guide'?'block':'none';
     if(view==='equipment'&&ep)ep.style.display='block';
     else if(view==='design'&&dp)dp.style.display='block';
     else if((view==='status'||view==='reports')&&sp)sp.style.display='block';
     /* تب مشخصات در آیفون: پنل میزبان فقط برای نمایش فرم شناور فعال می‌شود؛
        ظاهر خود پنل حذف است تا مانند سه سیستم دیگر فقط فرم مشخصات دیده شود. */
+    document.body.setAttribute('data-mobile-view',view);
     if(sb){
       if(view==='student') sb.classList.add('open');
       else sb.classList.remove('open');
@@ -420,6 +509,9 @@ function routePath(a,b,na,nb){
  obstacles.forEach(o=>{xs.push(o.l-5,o.r+5);ys.push(o.t-5,o.b+5)});
  // مسیرهای قبلی به‌عنوان خطوط اشغال‌شده در نظر گرفته می‌شوند تا سیم‌ها روی هم نیفتند.
  const occupied=[];for(const w of wires){if(w.a===na&&w.b===nb||w.a===nb&&w.b===na)continue;if(w.path){const pts=[...w.path.matchAll(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g)].map(m=>[Number(m[1]),Number(m[2])]);for(let i=1;i<pts.length;i++)occupied.push([pts[i-1],pts[i]]);}else{const x=pos(w.a),y=pos(w.b);if(x&&y)occupied.push([[x.x,x.y],[y.x,y.y]]);}}
+ // ایجاد مسیرهای موازی با فاصله‌ی ۶ پیکسل نمایشی از سیم‌های قبلی.
+ const laneGap=9.5/Math.max(.5,viewScale);
+ for(const [u,v] of occupied){if(Math.abs(u[1]-v[1])<.1){ys.push(u[1]-laneGap,u[1]+laneGap);}else if(Math.abs(u[0]-v[0])<.1){xs.push(u[0]-laneGap,u[0]+laneGap);}}
  // شبکه‌ی مختصات راست‌گوشه؛ کوتاه‌ترین مسیر امن با هزینه‌ی اضافه برای نزدیکی/هم‌پوشانی سیم‌ها.
  const uniq=v=>[...new Set(v.map(n=>Math.round(n*10)/10))].sort((x,y)=>x-y);const X=uniq(xs),Y=uniq(ys),nodes=[];
  for(let yi=0;yi<Y.length;yi++)for(let xi=0;xi<X.length;xi++){const pt=[X[xi],Y[yi]];if(!obstacles.some(o=>inside(pt[0],pt[1],o)))nodes.push({xi,yi,p:pt});}
@@ -427,8 +519,8 @@ function routePath(a,b,na,nb){
  const start=byKey.get(key(X.indexOf(Math.round(a.x*10)/10),Y.indexOf(Math.round(a.y*10)/10))),goal=byKey.get(key(X.indexOf(Math.round(b.x*10)/10),Y.indexOf(Math.round(b.y*10)/10)));
  if(!start||!goal){const mid=(a.x+b.x)/2;return `M${a.x} ${a.y} L${mid} ${a.y} L${mid} ${b.y} L${b.x} ${b.y}`;}
  const dist=new Map([[key(start.xi,start.yi),0]]),prev=new Map(),open=[start],done=new Set();
- const edgeCost=(p,q)=>{let c=Math.abs(q[0]-p[0])+Math.abs(q[1]-p[1]);for(const [u,v] of occupied){if(p[0]===q[0]&&u[0]===v[0]&&p[0]===u[0]&&Math.max(Math.min(p[1],q[1]),Math.min(u[1],v[1]))<Math.min(Math.max(p[1],q[1]),Math.max(u[1],v[1])))c+=100000;else if(p[1]===q[1]&&u[1]===v[1]&&p[1]===u[1]&&Math.max(Math.min(p[0],q[0]),Math.min(u[0],v[0]))<Math.min(Math.max(p[0],q[0]),Math.max(u[0],v[0])))c+=100000;}
- for(const [u,v] of occupied){const near=(Math.abs(p[0]-u[0])<7&&Math.abs(p[1]-u[1])<7)||(Math.abs(p[0]-v[0])<7&&Math.abs(p[1]-v[1])<7);if(near)c+=18;}return c;};
+ const edgeCost=(p,q)=>{let c=Math.abs(q[0]-p[0])+Math.abs(q[1]-p[1]);for(const [u,v] of occupied){const horizontal=Math.abs(p[1]-q[1])<.1,oh=Math.abs(u[1]-v[1])<.1;const overlap=(a,b,c0,d)=>Math.max(Math.min(a,b),Math.min(c0,d))<Math.min(Math.max(a,b),Math.max(c0,d));if(horizontal&&oh&&Math.abs(p[1]-u[1])<laneGap-.2&&overlap(p[0],q[0],u[0],v[0]))c+=1000000;else if(!horizontal&&!oh&&Math.abs(p[0]-u[0])<laneGap-.2&&overlap(p[1],q[1],u[1],v[1]))c+=1000000;else if(horizontal!==oh){const ix=horizontal?u[0]:p[0],iy=horizontal?p[1]:u[1];const hx=horizontal?[p[0],q[0]]:[u[0],v[0]],vy=horizontal?[u[1],v[1]]:[p[1],q[1]];if(ix>Math.min(...hx)+.2&&ix<Math.max(...hx)-.2&&iy>Math.min(...vy)+.2&&iy<Math.max(...vy)-.2)c+=1200;}}
+ return c;};
  while(open.length){open.sort((m,n)=>(dist.get(key(m.xi,m.yi))||Infinity)-(dist.get(key(n.xi,n.yi))||Infinity));const cur=open.shift(),ck=key(cur.xi,cur.yi);if(done.has(ck))continue;done.add(ck);if(cur===goal)break;
   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nxt=byKey.get(key(cur.xi+dx,cur.yi+dy));if(!nxt||blocked(cur.p,nxt.p))continue;const nk=key(nxt.xi,nxt.yi),nd=(dist.get(ck)||0)+edgeCost(cur.p,nxt.p);if(nd<(dist.get(nk)??Infinity)){dist.set(nk,nd);prev.set(nk,ck);open.push(nxt);}}
  }
@@ -437,7 +529,7 @@ function routePath(a,b,na,nb){
  const compact=[];for(const p of path){if(compact.length>=2){const u=compact[compact.length-2],v=compact[compact.length-1];if((u[0]===v[0]&&v[0]===p[0])||(u[1]===v[1]&&v[1]===p[1]))compact.pop();}compact.push(p);}
  return 'M'+compact.map(p=>p[0]+' '+p[1]).join(' L');
 }
-function draw(){const ww=Math.max(world.clientWidth,world.scrollWidth,1200),wh=Math.max(world.clientHeight,world.scrollHeight,820);svg.setAttribute('width',ww);svg.setAttribute('height',wh);svg.setAttribute('viewBox','0 0 '+ww+' '+wh);svg.setAttribute('preserveAspectRatio','none');svg.style.position='absolute';svg.style.left='0';svg.style.top='0';svg.style.width=ww+'px';svg.style.height=wh+'px';svg.style.overflow='visible';svg.innerHTML='';wires.forEach((w,i)=>{const a=pos(w.a),b=pos(w.b);if(!a||!b)return;const moved=!w.lastA||!w.lastB||Math.abs(w.lastA.x-a.x)>.5||Math.abs(w.lastA.y-a.y)>.5||Math.abs(w.lastB.x-b.x)>.5||Math.abs(w.lastB.y-b.y)>.5;if(!w.path||moved){w.path=routePath(a,b,w.a,w.b);w.lastA={x:a.x,y:a.y};w.lastB={x:b.x,y:b.y};}const d=w.path,pa=nodePol(w.a),pb=nodePol(w.b);const isSeriesWire=activeSystem==='burglar'&&[w.a,w.b].some(n=>/^D:\d+:(NC|COM)$/.test(n))&&([w.a,w.b].some(n=>n==='P:B:COM'||/^P:B:Z[1-4]$/.test(n))||[w.a,w.b].every(n=>/^D:\d+:(NC|COM)$/.test(n)));const halo=document.createElementNS('http://www.w3.org/2000/svg','path');halo.setAttribute('d',d);halo.setAttribute('class','wire-halo');svg.appendChild(halo);const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const cctvNetwork=activeSystem==='cctv'&&[w.a,w.b].some(n=>/(RJ45|LAN \d|PoE \d|UPLINK|NETWORK IN)/.test(n));const cctvVideo=activeSystem==='cctv'&&[w.a,w.b].some(n=>/(VIDEO[+−-]|CH[1-4][+−-]|VIDEO OUT|HDMI)/.test(n));const wireClass=isSeriesWire?'series':(pa==='+'&&pb==='+'?'positive':pa==='-'&&pb==='-'?'negative':cctvNetwork?'network':cctvVideo?'video':'mismatch');p.setAttribute('class','wire '+wireClass);p.style.pointerEvents='none';svg.appendChild(p);const hit=document.createElementNS('http://www.w3.org/2000/svg','path');hit.setAttribute('d',d);hit.setAttribute('class','wire-hit');hit.setAttribute('data-wire-index',i);hit.style.pointerEvents='stroke';hit.style.strokeWidth='24';svg.appendChild(hit)})}
+function draw(){const ww=Math.max(world.clientWidth,world.scrollWidth,1200),wh=Math.max(world.clientHeight,world.scrollHeight,820);svg.setAttribute('width',ww);svg.setAttribute('height',wh);svg.setAttribute('viewBox','0 0 '+ww+' '+wh);svg.setAttribute('preserveAspectRatio','none');svg.style.position='absolute';svg.style.left='0';svg.style.top='0';svg.style.width=ww+'px';svg.style.height=wh+'px';svg.style.overflow='visible';svg.innerHTML='';wires.forEach((w,i)=>{const a=pos(w.a),b=pos(w.b);if(!a||!b)return;const moved=!w.lastA||!w.lastB||Math.abs(w.lastA.x-a.x)>.5||Math.abs(w.lastA.y-a.y)>.5||Math.abs(w.lastB.x-b.x)>.5||Math.abs(w.lastB.y-b.y)>.5;if(!w.path||moved){w.path=routePath(a,b,w.a,w.b);w.lastA={x:a.x,y:a.y};w.lastB={x:b.x,y:b.y};}const d=w.path,pa=nodePol(w.a),pb=nodePol(w.b);const isSeriesWire=activeSystem==='burglar'&&[w.a,w.b].some(n=>/^D:\d+:(NC|COM)$/.test(n))&&([w.a,w.b].some(n=>n==='P:B:COM'||/^P:B:Z[1-4]$/.test(n))||[w.a,w.b].every(n=>/^D:\d+:(NC|COM)$/.test(n)));const halo=document.createElementNS('http://www.w3.org/2000/svg','path');halo.setAttribute('d',d);halo.setAttribute('class','wire-halo');svg.appendChild(halo);const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const cctvNetwork=activeSystem==='cctv'&&[w.a,w.b].some(n=>/(RJ45|LAN \d|PoE \d|UPLINK|NETWORK IN)/.test(n));const cctvVideo=activeSystem==='cctv'&&[w.a,w.b].some(n=>/(VIDEO[+−-]|CH[1-4][+−-]|VIDEO OUT|HDMI)/.test(n));const wireClass=isSeriesWire?'series':(pa==='+'&&pb==='+'?'positive':pa==='-'&&pb==='-'?'negative':cctvNetwork?'network':cctvVideo?'video':'color-'+(i%8));p.setAttribute('class','wire '+wireClass);p.style.pointerEvents='none';svg.appendChild(p);const hit=document.createElementNS('http://www.w3.org/2000/svg','path');hit.setAttribute('d',d);hit.setAttribute('class','wire-hit');hit.setAttribute('data-wire-index',i);hit.style.pointerEvents='stroke';hit.style.strokeWidth='24';svg.appendChild(hit)})}
 function removeWireAtEvent(ev){let hit=ev.target.closest&&ev.target.closest('[data-wire-index]');if(!hit){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;for(const candidate of [...svg.querySelectorAll('.wire-hit')].reverse()){try{const local=pt.matrixTransform(candidate.getScreenCTM().inverse());if(candidate.isPointInStroke(local)){hit=candidate;break}}catch(_){}}}if(!hit)return false;const i=Number(hit.getAttribute('data-wire-index'));if(!Number.isInteger(i)||i<0||i>=wires.length)return false;const removed=wires.splice(i,1)[0];draw();$('circuit').textContent='نیازمند بررسی';log('سیم انتخاب‌شده حذف شد: '+removed.a+' ← '+removed.b,'ok');if(activeSystem==='burglar')updateBurglarStatus();else if(activeSystem==='cctv'){refreshAllCctv();setStatusSystem('cctv')}else updateFaults();return true}board.addEventListener('dblclick',ev=>{if(removeWireAtEvent(ev)){ev.preventDefault();ev.stopPropagation()}});
 let touchPartType=null;function placeSelectedPart(clientX,clientY){if(!touchPartType)return false;let q=boardPoint(clientX,clientY),x=q.x,y=q.y,t=touchPartType;touchPartType=null;document.querySelectorAll('.part').forEach(x=>x.style.outline='');if(t==='panel'){let panel=$('panelDevice');panel.style.left=Math.max(0,Math.min(world.offsetWidth-panel.offsetWidth,x-panel.offsetWidth/2))+'px';panel.style.top=Math.max(0,Math.min(world.offsetHeight-panel.offsetHeight,y-panel.offsetHeight/2))+'px';panel.style.right='auto';draw();log('پنل مرکزی ۴ زون در محیط طراحی جانمایی شد.','ok')}else{add(t,Math.max(0,x-45),Math.max(18,y-30));}return true}document.querySelectorAll('.part').forEach(p=>{p.addEventListener('click',()=>{touchPartType=p.dataset.type;document.querySelectorAll('.part').forEach(x=>x.style.outline='');p.style.outline='3px solid #2684d8';if(window.matchMedia('(max-width:700px)').matches&&window.setMobileView)setMobileView('design');log('تجهیز '+N[touchPartType]+' انتخاب شد؛ اکنون محل دلخواه را در محیط طراحی لمس کنید.','ok')})});board.addEventListener('pointerup',e=>{if(!touchPartType||e.pointerType==='mouse'||e.target.closest('.term,.device,#panelDevice'))return;placeSelectedPart(e.clientX,e.clientY);e.preventDefault()});board.addEventListener('click',e=>{if(!touchPartType||e.target.closest('.term,.device,#panelDevice'))return;if(e.detail===0||e.pointerType==='mouse')placeSelectedPart(e.clientX,e.clientY)});window.dropItem=e=>{e.preventDefault();let t=e.dataTransfer.getData('type'),q=boardPoint(e.clientX,e.clientY),x=q.x,y=q.y;if(t==='panel'){let panel=$('panelDevice');panel.style.left=Math.max(0,Math.min(world.offsetWidth-panel.offsetWidth,x-panel.offsetWidth/2))+'px';panel.style.top=Math.max(0,Math.min(world.offsetHeight-panel.offsetHeight,y-panel.offsetHeight/2))+'px';panel.style.right='auto';draw();log('پنل مرکزی ۴ زون جانمایی شد.','ok');return}if(t)add(t,x-45,y-30)};document.querySelectorAll('.part').forEach(p=>p.ondragstart=e=>e.dataTransfer.setData('type',p.dataset.type));
 function hasPath(start,end){const adj=new Map();for(const w of wires){if(!adj.has(w.a))adj.set(w.a,[]);if(!adj.has(w.b))adj.set(w.b,[]);adj.get(w.a).push(w.b);adj.get(w.b).push(w.a)}const q=[start],seen=new Set(q);while(q.length){const n=q.shift();if(n===end)return true;for(const v of (adj.get(n)||[])){if(!seen.has(v)){seen.add(v);q.push(v)}}}return false}
@@ -812,37 +904,75 @@ function icRender(){const world=document.getElementById('icWorld');world.querySe
 function icSelect(id){ic.selected=id;document.querySelectorAll('.icDevice').forEach(e=>e.classList.toggle('selected',+e.dataset.id===id));const d=ic.devices.find(x=>x.id===id);document.getElementById('icSelected').textContent=d?icDefs[d.kind].name+' انتخاب شد. برای جابه‌جایی، بدنه تجهیز را بکشید؛ برای سیم‌کشی، دو ترمینال را انتخاب کنید.':'تجهیزی انتخاب نشده است.';}
 function icTermClick(id,index,el){const node=id+':'+index;if(!ic.pending){ic.pending=node;el.classList.add('pending');document.getElementById('icSelected').textContent='ترمینال مبدأ انتخاب شد؛ ترمینال مقصد را انتخاب کنید.';return;}if(ic.pending===node){ic.pending=null;icRender();return;}const exists=ic.wires.some(w=>(w.a===ic.pending&&w.b===node)||(w.a===node&&w.b===ic.pending));if(!exists)ic.wires.push({a:ic.pending,b:node});ic.pending=null;icLastCheck=null;icRender();document.getElementById('icSelected').textContent='اتصال ثبت شد.';}
 function icWireColor(device,term){
- const signal=['#eab308','#d71920','#171717','#f8fafc'];
- const call=['#16a34a','#2563eb','#f97316','#92400e'];
+ // پالت مشترک سیم‌ها در هر چهار بخش:
+ // قرمز: مثبت، مشکی: منفی، آبی: تصویر/شبکه یا خط A،
+ // فیروزه‌ای: خط B، نارنجی: خط C، سبز: خط D،
+ // بنفش: قفل/سیگنال اختصاصی، صورتی و نیلی: خطوط کمکی.
+ const C={blue:'#2563eb',red:'#dc2626',green:'#059669',purple:'#9333ea',
+          orange:'#d97706',cyan:'#0891b2',pink:'#db2777',indigo:'#4f46e5',
+          black:'#111111'};
+ const signal=[C.orange,C.red,C.black,C.cyan];
+ const call=[C.green,C.blue,C.pink,C.indigo];
  if(device.kind==='videoPanel'){
-  if(term<4)return signal[term]; if(term<8)return call[term-4];
-  if(term===8)return '#ec4899'; if(term===9)return '#9ca3af';
-  if(term===10)return '#7c3aed'; if(term===11)return '#475569';
+  if(term<4)return signal[term];
+  if(term<8)return call[term-4];
+  if(term===8)return C.pink;
+  if(term===9)return C.cyan;
+  if(term===10)return C.purple;
+  if(term===11)return C.indigo;
  }
  if(device.kind==='switcher'){
-  if(term<4)return signal[term]; if(term<8)return call[term-4];
+  if(term<4)return signal[term];
+  if(term<8)return call[term-4];
   const offset=term-8,local=offset%5,unit=Math.floor(offset/5);
-  return local<4?signal[local]:call[unit]||'#92400e';
+  return local<4?signal[local]:call[unit]||C.indigo;
  }
  if(device.kind==='videoPhone'){
   if(term<4)return signal[term];
-  if(term===4){const phones=ic.devices.filter(d=>d.kind==='videoPhone').sort((a,b)=>a.id-b.id);const unit=Math.max(0,phones.findIndex(d=>d.id===device.id));return call[unit]||'#92400e';}
+  if(term===4){const phones=ic.devices.filter(d=>d.kind==='videoPhone').sort((a,b)=>a.id-b.id);const unit=Math.max(0,phones.findIndex(d=>d.id===device.id));return call[unit]||C.indigo;}
  }
  if(device.kind==='audioPanel'){
-  if(term===0)return '#2563eb'; if(term===1)return '#f8fafc'; if(term===2)return '#eab308';
-  if(term===3)return '#d71920'; if(term===4)return '#171717';
-  if(term>=5&&term<=8)return '#16a34a';
+  if(term===0)return C.blue;
+  if(term===1)return C.cyan;
+  if(term===2)return C.orange;
+  if(term===3)return C.red;
+  if(term===4)return C.black;
+  if(term>=5&&term<=8)return C.green;
  }
  if(device.kind==='audioPhone'){
-  if(term===0)return '#2563eb'; if(term===1)return '#f8fafc'; if(term===2)return '#eab308';
-  if(term===3){const phones=ic.devices.filter(d=>d.kind==='audioPhone').sort((a,b)=>a.id-b.id);const unit=Math.max(0,phones.findIndex(d=>d.id===device.id));return '#16a34a';}
-  if(term===4)return '#7c3aed'; if(term===5)return '#ec4899';
+  if(term===0)return C.blue;
+  if(term===1)return C.cyan;
+  if(term===2)return C.orange;
+  if(term===3)return C.green;
+  if(term===4)return C.purple;
+  if(term===5)return C.pink;
  }
- if(device.kind==='psu'){if(term===0)return '#d71920';if(term===1)return '#171717';if(term===2)return '#ec4899';if(term===3)return '#9ca3af';}
- if(device.kind==='lock'){return term===0?'#7c3aed':'#475569';}
- return '#64748b';
+ if(device.kind==='psu'){
+  if(term===0)return C.red;
+  if(term===1)return C.black;
+  if(term===2)return C.pink;
+  if(term===3)return C.indigo;
+ }
+ if(device.kind==='lock')return term===0?C.purple:C.indigo;
+ return C.cyan;
 }
-function icDraw(){const svg=document.getElementById('icWires');if(!svg)return;svg.innerHTML='';const wr=document.getElementById('icWorld').getBoundingClientRect(),sc=icView.scale;ic.wires.forEach((w,wireIndex)=>{const [a,ai]=w.a.split(':').map(Number),[b,bi]=w.b.split(':').map(Number),da=ic.devices.find(d=>d.id===a),db=ic.devices.find(d=>d.id===b),ea=document.querySelector(`#icWorld .icDevice[data-id="${a}"] .icTerm[data-term="${ai}"]`),eb=document.querySelector(`#icWorld .icDevice[data-id="${b}"] .icTerm[data-term="${bi}"]`);if(!ea||!eb||!da||!db)return;const ca=icWireColor(da,ai),cb=icWireColor(db,bi),mismatch=ca!==cb,color=ca,ra=ea.getBoundingClientRect(),rb=eb.getBoundingClientRect(),x1=(ra.left-wr.left+ra.width/2)/sc,y1=(ra.top-wr.top+ra.height/2)/sc,x2=(rb.left-wr.left+rb.width/2)/sc,y2=(rb.top-wr.top+rb.height/2)/sc,ns='http://www.w3.org/2000/svg',line=document.createElementNS(ns,'path');line.setAttribute('d',`M${x1},${y1} L${(x1+x2)/2},${y1} L${(x1+x2)/2},${y2} L${x2},${y2}`);line.setAttribute('fill','none');line.setAttribute('stroke',color);line.setAttribute('stroke-width','3.2');line.setAttribute('stroke-linejoin','round');line.setAttribute('stroke-linecap','round');if(color==='#f8fafc')line.style.filter='drop-shadow(0 0 1.5px #334155)';if(mismatch)line.setAttribute('stroke-dasharray','6 4');line.setAttribute('data-color-mismatch',mismatch?'true':'false');svg.appendChild(line);const hit=document.createElementNS(ns,'path');hit.setAttribute('d',line.getAttribute('d'));hit.setAttribute('fill','none');hit.setAttribute('stroke','transparent');hit.setAttribute('stroke-width','16');hit.setAttribute('stroke-linecap','round');hit.setAttribute('stroke-linejoin','round');hit.setAttribute('pointer-events','stroke');hit.setAttribute('class','ic-wire-hit');hit.setAttribute('data-wire-index',String(wireIndex));svg.appendChild(hit)});}
+function icRoutePath(x1,y1,x2,y2,idA,idB,sc,currentIndex){
+ const wr=document.getElementById('icWorld').getBoundingClientRect(),gap=9.2/Math.max(.5,sc),pad=12/Math.max(.5,sc);
+ const obstacles=[...document.querySelectorAll('#icWorld .icDevice')].filter(e=>e.dataset.id!==String(idA)&&e.dataset.id!==String(idB)).map(e=>{const r=e.getBoundingClientRect();return{l:(r.left-wr.left)/sc-pad,r:(r.right-wr.left)/sc+pad,t:(r.top-wr.top)/sc-pad,b:(r.bottom-wr.top)/sc+pad};});
+ const occupied=[];ic.wires.forEach((w,wi)=>{if(wi===currentIndex)return;if(w._pts)for(let i=1;i<w._pts.length;i++)occupied.push([w._pts[i-1],w._pts[i]]);});
+ const xs=[x1,x2],ys=[y1,y2];obstacles.forEach(o=>{xs.push(o.l-3,o.r+3);ys.push(o.t-3,o.b+3);});for(const [u,v] of occupied){if(Math.abs(u[1]-v[1])<.1)ys.push(u[1]-gap,u[1]+gap);else if(Math.abs(u[0]-v[0])<.1)xs.push(u[0]-gap,u[0]+gap);}
+ const uniq=a=>[...new Set(a.map(v=>Math.round(v*10)/10))].sort((a,b)=>a-b),X=uniq(xs),Y=uniq(ys),key=(i,j)=>i+','+j,inside=(x,y,o)=>x>o.l&&x<o.r&&y>o.t&&y<o.b;
+ const blocked=(p,q)=>obstacles.some(o=>p[0]===q[0]?p[0]>o.l&&p[0]<o.r&&Math.max(Math.min(p[1],q[1]),o.t)<Math.min(Math.max(p[1],q[1]),o.b):p[1]>o.t&&p[1]<o.b&&Math.max(Math.min(p[0],q[0]),o.l)<Math.min(Math.max(p[0],q[0]),o.r));
+ const nodes=[];for(let j=0;j<Y.length;j++)for(let i=0;i<X.length;i++)if(!obstacles.some(o=>inside(X[i],Y[j],o)))nodes.push({i,j,p:[X[i],Y[j]]});
+ const by=new Map(nodes.map(n=>[key(n.i,n.j),n])),si=X.indexOf(Math.round(x1*10)/10),sj=Y.indexOf(Math.round(y1*10)/10),gi=X.indexOf(Math.round(x2*10)/10),gj=Y.indexOf(Math.round(y2*10)/10),start=by.get(key(si,sj)),goal=by.get(key(gi,gj));
+ if(!start||!goal)return `M${x1} ${y1} L${x2} ${y1} L${x2} ${y2}`;
+ const dist=new Map(),prev=new Map(),open=[];const sk=key(si,sj);dist.set(sk,0);open.push(start);let found=false;
+ while(open.length){open.sort((a,b)=>(dist.get(key(a.i,a.j))??Infinity)-(dist.get(key(b.i,b.j))??Infinity));const cur=open.shift(),ck=key(cur.i,cur.j);if(cur===goal){found=true;break;}for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const n=by.get(key(cur.i+di,cur.j+dj));if(!n||blocked(cur.p,n.p))continue;let cost=Math.abs(n.p[0]-cur.p[0])+Math.abs(n.p[1]-cur.p[1]);for(const [u,v] of occupied){const h=Math.abs(cur.p[1]-n.p[1])<.1,oh=Math.abs(u[1]-v[1])<.1;if(h&&oh&&Math.abs(cur.p[1]-u[1])<gap-.2&&Math.max(Math.min(cur.p[0],n.p[0]),Math.min(u[0],v[0]))<Math.min(Math.max(cur.p[0],n.p[0]),Math.max(u[0],v[0])))cost+=100000;else if(!h&&!oh&&Math.abs(cur.p[0]-u[0])<gap-.2&&Math.max(Math.min(cur.p[1],n.p[1]),Math.min(u[1],v[1]))<Math.min(Math.max(cur.p[1],n.p[1]),Math.max(u[1],v[1])))cost+=100000;}
+ const nk=key(n.i,n.j),nd=(dist.get(ck)??0)+cost;if(nd<(dist.get(nk)??Infinity)){dist.set(nk,nd);prev.set(nk,ck);open.push(n);}}}
+ let pts=[];if(found){let k=key(gi,gj);while(k){const n=by.get(k);if(!n)break;pts.push(n.p);if(k===sk)break;k=prev.get(k);}pts.reverse();}else{const mx=(x1+x2)/2;pts=[[x1,y1],[mx,y1],[mx,y2],[x2,y2]];}
+ const compact=[];for(const p of pts){if(compact.length>=2){const a=compact[compact.length-2],b=compact[compact.length-1];if((a[0]===b[0]&&b[0]===p[0])||(a[1]===b[1]&&b[1]===p[1]))compact.pop();}compact.push(p);}return 'M'+compact.map(p=>p[0]+' '+p[1]).join(' L');
+}
+function icDraw(){const svg=document.getElementById('icWires');if(!svg)return;svg.innerHTML='';const wr=document.getElementById('icWorld').getBoundingClientRect(),sc=icView.scale;ic.wires.forEach((w,wireIndex)=>{const [a,ai]=w.a.split(':').map(Number),[b,bi]=w.b.split(':').map(Number),da=ic.devices.find(d=>d.id===a),db=ic.devices.find(d=>d.id===b),ea=document.querySelector(`#icWorld .icDevice[data-id="${a}"] .icTerm[data-term="${ai}"]`),eb=document.querySelector(`#icWorld .icDevice[data-id="${b}"] .icTerm[data-term="${bi}"]`);if(!ea||!eb||!da||!db)return;const ca=icWireColor(da,ai),cb=icWireColor(db,bi),mismatch=ca!==cb,color=ca,ra=ea.getBoundingClientRect(),rb=eb.getBoundingClientRect(),x1=(ra.left-wr.left+ra.width/2)/sc,y1=(ra.top-wr.top+ra.height/2)/sc,x2=(rb.left-wr.left+rb.width/2)/sc,y2=(rb.top-wr.top+rb.height/2)/sc,ns='http://www.w3.org/2000/svg',line=document.createElementNS(ns,'path'),route=icRoutePath(x1,y1,x2,y2,a,b,sc,wireIndex);w._pts=[...route.matchAll(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g)].map(m=>[Number(m[1]),Number(m[2])]);line.setAttribute('d',route);line.setAttribute('fill','none');line.setAttribute('stroke',color);line.setAttribute('stroke-width','3.2');line.setAttribute('stroke-linejoin','round');line.setAttribute('stroke-linecap','round');if(color==='#f8fafc')line.style.filter='drop-shadow(0 0 1.5px #334155)';if(mismatch)line.setAttribute('stroke-dasharray','6 4');line.setAttribute('data-color-mismatch',mismatch?'true':'false');svg.appendChild(line);const hit=document.createElementNS(ns,'path');hit.setAttribute('d',line.getAttribute('d'));hit.setAttribute('fill','none');hit.setAttribute('stroke','transparent');hit.setAttribute('stroke-width','16');hit.setAttribute('stroke-linecap','round');hit.setAttribute('stroke-linejoin','round');hit.setAttribute('pointer-events','stroke');hit.setAttribute('class','ic-wire-hit');hit.setAttribute('data-wire-index',String(wireIndex));svg.appendChild(hit)});}
 function icDistanceToSegment(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,len=dx*dx+dy*dy;if(!len)return Math.hypot(px-x1,py-y1);const t=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/len));return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));}
 function icDeleteWireAtDoubleClick(e){if(!ic.wires.length)return;let best=-1;const hit=e.target&&e.target.closest?e.target.closest('.ic-wire-hit'):null;if(hit){const n=Number(hit.getAttribute('data-wire-index'));if(Number.isInteger(n)&&n>=0&&n<ic.wires.length)best=n;}if(best<0){const px=e.clientX,py=e.clientY;let bestDist=Infinity;ic.wires.forEach((w,i)=>{const [a,ai]=w.a.split(':').map(Number),[b,bi]=w.b.split(':').map(Number),ea=document.querySelector(`#icWorld .icDevice[data-id="${a}"] .icTerm[data-term="${ai}"]`),eb=document.querySelector(`#icWorld .icDevice[data-id="${b}"] .icTerm[data-term="${bi}"]`);if(!ea||!eb)return;const ra=ea.getBoundingClientRect(),rb=eb.getBoundingClientRect(),x1=ra.left+ra.width/2,y1=ra.top+ra.height/2,x2=rb.left+rb.width/2,y2=rb.top+rb.height/2,mx=(x1+x2)/2;const d=Math.min(icDistanceToSegment(px,py,x1,y1,mx,y1),icDistanceToSegment(px,py,mx,y1,mx,y2),icDistanceToSegment(px,py,mx,y2,x2,y2));if(d<bestDist){bestDist=d;best=i;}});if(best<0||bestDist>42)return;}e.preventDefault();e.stopImmediatePropagation();ic.wires.splice(best,1);ic.pending=null;icRender();document.getElementById('icSelected').textContent='سیم با دوبار کلیک حذف شد.';}
 document.getElementById('icBoard').addEventListener('dblclick',icDeleteWireAtDoubleClick,true);document.getElementById('icWires').addEventListener('dblclick',icDeleteWireAtDoubleClick,true);
@@ -955,9 +1085,29 @@ function icUnlock(){if(!ic.call){document.getElementById('icCallState').textCont
 function icHangup(){ic.call=null;ic.answered=false;ic.lockActive=false;const topState=document.getElementById('icState');if(topState)topState.textContent=ic.devices.length?'تجهیزات نصب‌شده':'آماده‌به‌کار';icSyncCallVisuals();document.getElementById('icCallState').textContent='تماس پایان یافت؛ سیستم آماده تماس بعدی است.';}
 
 </script>
-<style>
+<style>به عدم اژ
 #equipmentGallery .galleryBody{display:block;grid-template-columns:1fr}
 #equipmentGallery .galleryInfo{display:none}
 #equipmentGallery .galleryPhoto{min-height:320px}
 </style>
 </body></html>
+<style id="desktop-library-guide-layout-fix">
+/* Desktop: align the three main systems' equipment library with the intercom layout. */
+@media (min-width:1001px){
+  body:not(.intercom-active) main{grid-template-columns:220px minmax(520px,1fr) 260px;gap:10px;padding:10px;align-items:start}
+  body:not(.intercom-active) #equipmentSection .parts{max-height:none;overflow:visible}
+  body:not(.intercom-active) #equipmentSection{min-width:0}
+  body:not(.intercom-active) #guideSection{margin:8px 10px 12px;padding:0 0 90px;position:relative;}
+}
+@media (min-width:701px) and (max-width:1000px){
+  body:not(.intercom-active) #equipmentSection .parts{max-height:none;overflow:visible}
+  body:not(.intercom-active) #guideSection{margin-top:8px;padding-bottom:90px}
+}
+</style>
+<style id="desktop-guide-design-gap-match-intercom">
+/* Desktop: match the guide-to-workspace spacing to the intercom layout. */
+@media (min-width:1001px){
+  body:not(.intercom-active) #guideSection{margin:0 10px 8px!important;padding:0!important;}
+  body:not(.intercom-active) main{padding-top:0!important;margin-top:0!important;}
+}
+</style>
